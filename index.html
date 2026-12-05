@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#DCE7D4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Видеокурсы">
+  <title>Видеокурсы · школа доктора Шурова</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="apple-touch-icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@600;700&family=Onest:wght@400;500;600;700&family=Play:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=7">
+  <script>
+    // The catalog can open directly from disk. Only Telegram needs its network bridge.
+    (function () {
+      var inTelegram = /(?:^|[#?&])tgWebApp(?:Data|Version|Platform|StartParam)=/.test(location.hash + location.search)
+        || Boolean(window.TelegramWebviewProxy || (window.external && window.external.notify))
+        || (window.parent !== window && /^https:\/\/(?:web\.)?telegram\.org(?:\/|$)/.test(document.referrer));
+      try {
+        inTelegram = inTelegram || sessionStorage.getItem('shurov.tg') === '1';
+        if (inTelegram) sessionStorage.setItem('shurov.tg', '1');
+      } catch (_) {}
+      if (!inTelegram || (window.Telegram && window.Telegram.WebApp)) return;
+      var sdk = document.createElement('script');
+      sdk.src = 'https://telegram.org/js/telegram-web-app.js';
+      sdk.async = true;
+      sdk.onload = function () { window.dispatchEvent(new Event('school:telegram-ready')); };
+      document.head.appendChild(sdk);
+    })();
+  </script>
+  <script defer src="app.js?v=7"></script>
+</head>
+<body>
+  <a class="skip" href="#app">К содержанию</a>
+  <header class="masthead">
+    <a class="identity" href="#/" aria-label="Школа доктора Шурова, к каталогу">школа доктора шурова</a>
+    <p class="bar-title" id="bar-title"></p>
+    <a id="back" class="back" href="#/" data-back hidden></a>
+  </header>
+  <main class="frame" id="app" tabindex="-1">
+    <noscript>Включите JavaScript, чтобы открыть видеокурсы.</noscript>
+  </main>
+  <nav class="tabs" id="tabs" aria-label="Разделы"></nav>
+  <div id="buy-bar"></div>
+</body>
+</html>

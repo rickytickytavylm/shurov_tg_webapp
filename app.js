@@ -1,0 +1,713 @@
+/* Видеокурсы · школа доктора Шурова. */
+(function schoolCourses() {
+  'use strict';
+  const PRODUCTS = [
+    {
+      id: "free_consult", chip: "free", kind: "Знакомство",
+      card: "Бесплатная консультация",
+      title: "Бесплатная консультация",
+      price: "бесплатно", free: true,
+      image: "img/cover-sofa.webp",
+      forWhom: "понять, с чего начать",
+      audience: "Короткий разбор ситуации со специалистом, без оплаты и без обязательств.",
+      bullets: ["разбор вашей ситуации", "подскажем подходящий формат", "можно просто попробовать"],
+      note: "Первый шаг, если пока не готовы выбирать платный формат.",
+      url: "https://bkshurov.ru/?utm_source=ai_bot",
+    },
+    {
+      id: "test_trevoga", chip: "free", kind: "Тест",
+      card: "Тест по тревоге",
+      title: "Тест по тревоге",
+      price: "бесплатно", free: true,
+      image: "img/cover-notes.webp",
+      forWhom: "около 5 минут",
+      audience: "Быстрая самооценка, если есть тревожный фон или паника.",
+      bullets: ["самооценка состояния", "понятный результат", "подскажет, нужен ли специалист"],
+      note: "Тест не ставит диагноз.",
+      url: "https://school.shurovhelp.ru/panic_test?utm_source=ai_bot",
+    },
+    {
+      id: "test_sdvg", chip: "free", kind: "Тест",
+      card: "Тест по СДВГ",
+      title: "Тест по СДВГ",
+      price: "бесплатно", free: true,
+      image: "img/cover-plan.webp",
+      forWhom: "около 5 минут",
+      audience: "Самооценка, если трудно начинать дела и держать внимание.",
+      bullets: ["признаки СДВГ у взрослых", "результат и следующие шаги"],
+      note: "Тест не ставит диагноз.",
+      url: "https://tvoi-shag.online/sdvgtest?utm_source=ai_bot",
+    },
+    {
+      id: "video_zavisimyh", widget: "1693202", wid: "35eb58dbbe15ef91bd407f5879e832aea8499c16", chip: "video", kind: "Видеокурс",
+      card: "Новый старт",
+      title: "Новый старт: видеокурс поддержки при зависимом поведении",
+      price: "9 990 ₽",
+      image: "img/course-start.webp",
+      forWhom: "при зависимом поведении",
+      audience: "Видеокурс поддержки при зависимом поведении. Ведёт доктор Шуров.",
+      bullets: [
+        "что запускает тягу и как её распознать",
+        "как пережить первые трудные недели",
+        "как выстроить жизнь, в которой не нужно заглушать",
+      ],
+      note: "Лекции, задания, личные разборы и чат с психологами. Доступ к видео 1 месяц.",
+      url: "https://shurovprogram.ru/?utm_source=ai_bot",
+    },
+    {
+      id: "video_sozavisimyh", widget: "1693204", wid: "cfd4f609c2666f7ab70b4f03dfd6a5e6d94ca16a",
+      chip: "video", kind: "Видеокурс",
+      card: "Я выбираю спасти себя",
+      title: "«Я выбираю спасти себя»: видеокурс по созависимости",
+      price: "9 900 ₽",
+      image: "img/course-close.webp",
+      forWhom: "если зависим близкий",
+      audience: "Для мам, жён, мужей и всех, кто живёт рядом с зависимым.",
+      bullets: [
+        "как перестать жить жизнью зависимого",
+        "как вернуть себе силы, сон и радость",
+        "что делать, если близкий пока не готов меняться",
+      ],
+      note: "Видеолекции с доктором Шуровым, задания и техники. Доступ 3 месяца.",
+      url: "https://tvoi-shag.online/perviyshag_12?utm_source=ai_bot",
+    },
+    {
+      id: "video_trevoga", widget: "1693206", wid: "010693beca8b24f8e29d00aaebd24b4e7e6ca60c",
+      chip: "video", kind: "Видеокурс",
+      card: "Тревога и паника",
+      title: "Система выхода из тревоги, панических атак и депрессии",
+      price: "9 900 ₽",
+      image: "img/course-anxiety.webp",
+      forWhom: "тревога, паника, плохой сон",
+      audience: "Для тех, кто живёт в постоянном напряжении.",
+      bullets: [
+        "что происходит с нервной системой при тревоге",
+        "как снижать тревогу без вредных способов",
+        "как вернуть спокойный сон",
+      ],
+      note: "Если симптомы тяжёлые, лучше консультация психиатра.",
+      url: "https://school.shurovhelp.ru/panic_lending?utm_source=ai_bot",
+    },
+    {
+      id: "video_sdvg", widget: "1693207", wid: "0e9ebbb11fb687ffe396fef0813cf1e03ce5a641",
+      chip: "video", kind: "Видеокурс",
+      card: "Курс по СДВГ",
+      title: "«Как перестать жить в хаосе и начать управлять своей жизнью»",
+      price: "9 900 ₽",
+      image: "img/cover-desk.webp",
+      forWhom: "хаос дел и внимание",
+      audience: "Для взрослых, которым трудно начинать дела и держать внимание. Ведёт Татьяна Александровна Низова.",
+      bullets: [
+        "как легче начинать дела и доводить их до конца",
+        "как держать внимание и меньше отвлекаться",
+        "как выбираться из перегруза",
+      ],
+      note: "14 уроков, практика после каждого, доступ 3 месяца.",
+      url: "https://tvoi-shag.online/sdvgkurs?utm_source=ai_bot",
+    },
+    {
+      id: "kurs_terplu", chip: "video", kind: "Курс",
+      card: "Почему я терплю",
+      title: "«Почему я терплю»",
+      price: "29 990 ₽",
+      image: "img/cover-sunrise.webp",
+      forWhom: "для близкого",
+      audience: "Для того, кто видит, что ему плохо, и всё равно терпит.",
+      bullets: [
+        "привычка терпеть и страх потери",
+        "где объяснения расходятся с поступками",
+        "свои условия и ближайший посильный шаг",
+      ],
+      note: "4 модуля, разборы доктора Шурова и практика. Свой темп. Ссылку на оплату подтверждает куратор.",
+    },
+    {
+      id: "kurs_zavisimyh", widget: "1693188", wid: "116ba540d17cd309668c286181b06ba0a8b5df61", chip: "video", kind: "Программа",
+      card: "Полная программа",
+      title: "Курс для зависимых",
+      price: "39 990 ₽",
+      image: "img/cover-forest.webp",
+      forWhom: "программа с сопровождением",
+      audience: "Онлайн-программа при зависимом поведении, серьёзнее короткого видеокурса.",
+      bullets: [
+        "видео и задания",
+        "сопровождение психолога-аддиктолога",
+        "8 встреч в мини-группе и чат поддержки",
+      ],
+      note: "Рассрочка от 3 330 ₽ в месяц указана на странице курса.",
+      url: "https://shurovhelp.com/?utm_source=ai_bot",
+    },
+    {
+      id: "konsult_psiholog", widget: "1693212", wid: "5480a0f3bb4665ba4dc5148b12836e3819f67240", chip: "consult", kind: "Консультация",
+      card: "Психолог",
+      title: "Консультация психолога",
+      price: "6 000 ₽",
+      image: "img/cover-sofa.webp",
+      forWhom: "разовая встреча",
+      audience: "Самый доступный живой формат: тревога, близкие, ограниченный бюджет.",
+      bullets: ["онлайн", "разбор ситуации", "понятные следующие шаги"],
+      note: "Запись через страницу консультации.",
+      url: "https://tvoi-shag.online/konsult_psiholog?utm_source=ai_bot",
+    },
+    {
+      id: "konsult_psihiatr", widget: "1693218", wid: "454b7eba2b243f7678eb84f746d369c6aeb42058", chip: "consult", kind: "Консультация",
+      card: "Психиатр",
+      title: "Консультация психиатра",
+      price: "8 400 ₽",
+      image: "img/cover-lamp.webp",
+      forWhom: "разбор с врачом",
+      audience: "Разовая онлайн-встреча с врачом-психиатром: сон, тревога, настроение, зависимое поведение.",
+      bullets: [
+        "информационная и поддерживающая помощь",
+        "без постановки диагноза",
+        "без назначения лекарств",
+      ],
+      note: "Это не VIP-сопровождение и не схема лечения.",
+      url: "https://tvoi-shag.online/konsult_psihiatr?utm_source=ai_bot",
+    },
+    {
+      id: "konsult_psiholog_family", widget: "1693311", wid: "45588344c7d5f02d50b11f4710aaa2a55f31769f", chip: "consult", kind: "Консультация",
+      card: "Семейная консультация",
+      title: "Семейная консультация психолога",
+      price: "15 000 ₽",
+      image: "img/cover-family.webp",
+      forWhom: "пара или семья",
+      audience: "Совместный приём, если конфликт касается двоих или всей семьи.",
+      bullets: ["сессия для двоих или семьи", "зависимое поведение и отношения"],
+      note: "Информативная и поддерживающая помощь, без назначения лекарств.",
+      url: "https://tvoi-shag.online/konsult_psiholog_family?utm_source=ai_bot",
+    },
+    {
+      id: "konsult_shurov", chip: "consult", kind: "Консультация",
+      card: "Доктор Шуров",
+      title: "Консультация с доктором Шуровым",
+      price: "60 000 ₽",
+      image: "img/cover-hall.webp",
+      forWhom: "только онлайн",
+      audience: "Лично Василий Александрович Шуров. Только по прямому запросу и только онлайн.",
+      bullets: ["из любого региона", "очной встречи с доктором Шуровым нет"],
+      note: "Очно принимают другие специалисты. Место и запись уточняет куратор.",
+      url: "https://tvoi-shag.online/konsult_shurov?utm_source=ai_bot",
+    },
+    {
+      id: "vip_terapia_8", widget: "1693295", wid: "99f366a4c9d4cc7ebddb6ee226ff577c62d551c7", chip: "vip", kind: "VIP · 8 встреч",
+      card: "Психиатр, 8 встреч",
+      title: "VIP сопровождение психиатра, 8 встреч",
+      price: "94 990 ₽",
+      image: "img/cover-lake.webp",
+      forWhom: "регулярно с врачом",
+      audience: "Пакет онлайн-встреч с врачом-психиатром, а не разовый приём.",
+      bullets: ["8 встреч", "без постановки диагноза и назначения лекарств"],
+      note: "Информационная и поддерживающая помощь.",
+      url: "https://tvoi-shag.online/vip_terapia?utm_source=ai_bot",
+    },
+    {
+      id: "vip_terapia_4", widget: "1693291", wid: "f3d888d22990e275e442b183c1b87a1544d029ce", chip: "vip", kind: "VIP · 4 встречи",
+      card: "Психиатр, 4 встречи",
+      title: "VIP сопровождение психиатра, 4 встречи",
+      price: "54 990 ₽",
+      image: "img/cover-lake.webp",
+      forWhom: "короче пакет с врачом",
+      audience: "Тот же формат сопровождения психиатра, пакет из 4 встреч.",
+      bullets: ["4 встречи", "без постановки диагноза и назначения лекарств"],
+      note: "Не путать с разовой консультацией психиатра за 8 400 ₽.",
+      url: "https://tvoi-shag.online/vip_terapia_4session?utm_source=ai_bot",
+    },
+    {
+      id: "vip_zavisim_8", widget: "1693283", wid: "5f933b9509350b94bacf5c4f46cbbee7eb7cf173", chip: "vip", kind: "VIP · 8 встреч",
+      card: "Зависимое поведение, 8 встреч",
+      title: "VIP сопровождение при зависимом поведении, 8 встреч",
+      price: "94 990 ₽",
+      image: "img/cover-forest.webp",
+      forWhom: "для самого человека",
+      audience: "Индивидуальная работа, если помощь нужна самому человеку, а не близкому.",
+      bullets: ["8 встреч один на один", "только для самого человека"],
+      note: "Для близкого есть отдельный пакет.",
+      url: "https://tvoi-shag.online/vip_zavisim?utm_source=ai_bot",
+    },
+    {
+      id: "vip_zavisim_4", widget: "1693224", wid: "81524b790c79347921ffc324b631a5b55b95a351", chip: "vip", kind: "VIP · 4 встречи",
+      card: "Зависимое поведение, 4 встречи",
+      title: "VIP сопровождение при зависимом поведении, 4 встречи",
+      price: "54 990 ₽",
+      image: "img/cover-forest.webp",
+      forWhom: "короткий пакет",
+      audience: "Тот же индивидуальный формат, пакет из 4 встреч.",
+      bullets: ["4 встречи", "только для самого человека"],
+      note: "Для близкого есть отдельный пакет.",
+      url: "https://tvoi-shag.online/vip_zavisim_4session?utm_source=ai_bot",
+    },
+    {
+      id: "vip_sozavisim_8", widget: "1693290", wid: "be5bb709dca3f5563a747375ffe8a5203eb9ad6d", chip: "vip", kind: "VIP · 8 встреч",
+      card: "Для близких, 8 встреч",
+      title: "VIP сопровождение для близких, 8 встреч",
+      price: "94 990 ₽",
+      image: "img/cover-room.webp",
+      forWhom: "границы и опора на себя",
+      audience: "Регулярная работа для близкого человека, не для того, у кого зависимое поведение.",
+      bullets: ["8 встреч", "только для близкого"],
+      note: "Для самого человека есть отдельный пакет.",
+      url: "https://tvoi-shag.online/vip_sozavisim?utm_source=ai_bot",
+    },
+    {
+      id: "vip_sozavisim_4", widget: "1693286", wid: "400ce5599fbfca139f9bdf3c72a9c54e8e1e8c97", chip: "vip", kind: "VIP · 4 встречи",
+      card: "Для близких, 4 встречи",
+      title: "VIP сопровождение для близких, 4 встречи",
+      price: "54 990 ₽",
+      image: "img/cover-room.webp",
+      forWhom: "короткий пакет для близкого",
+      audience: "Тот же формат для близкого, пакет из 4 встреч.",
+      bullets: ["4 встречи", "только для близкого"],
+      note: "Для самого человека есть отдельный пакет.",
+      url: "https://tvoi-shag.online/vip_sozavisim_4session?utm_source=ai_bot",
+    },
+    {
+      id: "vip_psiholog_8", widget: "1693307", wid: "d228fc35b5232fa9dbeae44fcc85f6ff748960d6", chip: "vip", kind: "VIP · 8 встреч",
+      card: "Психолог, 8 встреч",
+      title: "VIP сопровождение психолога, 8 встреч",
+      price: "94 990 ₽",
+      image: "img/cover-lamp.webp",
+      forWhom: "регулярно с психологом",
+      audience: "Пакет онлайн-встреч с психологом: опора, границы, повторяющиеся сценарии.",
+      bullets: ["8 встреч", "без медицинских назначений"],
+      note: "Регулярная работа, а не разовый разбор.",
+      url: "https://tvoi-shag.online/vip_psiholog?utm_source=ai_bot",
+    },
+    {
+      id: "vip_psiholog_4", widget: "1693302", wid: "aafb3291208fe68947c9aef49dc12e8be8e83dde", chip: "vip", kind: "VIP · 4 встречи",
+      card: "Психолог, 4 встречи",
+      title: "VIP сопровождение психолога, 4 встречи",
+      price: "54 990 ₽",
+      image: "img/cover-lamp.webp",
+      forWhom: "короче пакет с психологом",
+      audience: "Тот же формат сопровождения психолога, пакет из 4 встреч.",
+      bullets: ["4 встречи", "без медицинских назначений"],
+      note: "Не путать с разовой консультацией психолога за 6 000 ₽.",
+      url: "https://tvoi-shag.online/vip_psiholog_4session?utm_source=ai_bot",
+    },
+    {
+      id: "detox_moscow", chip: "acute", kind: "Москва и область",
+      card: "Выезд нарколога",
+      title: "Срочный выезд нарколога на дом",
+      price: "у куратора",
+      image: "img/cover-lamp.webp",
+      forWhom: "капельница, детокс",
+      audience: "Запой, ломка, острое состояние. Организует куратор, ссылки на оплату нет.",
+      bullets: ["выезд врача на дом", "только Москва и область", "если угроза жизни, сразу 112"],
+      note: "Если есть угроза жизни, звоните 103 или 112, не дожидаясь ответа.",
+    },
+    {
+      id: "hospital_moscow", chip: "acute", kind: "Москва и область",
+      card: "Госпитализация",
+      title: "Госпитализация в круглосуточный стационар",
+      price: "у куратора",
+      image: "img/cover-hall.webp",
+      forWhom: "стационар",
+      audience: "Тяжёлое острое состояние, когда нужен круглосуточный стационар. Организует куратор.",
+      bullets: ["только Москва и область", "условия называет куратор", "если угроза жизни, сразу 112"],
+      note: "Если есть угроза жизни, звоните 103 или 112, не дожидаясь ответа.",
+    },
+  ];
+
+  const SPECIALISTS = {
+    shurov: { name: "Василий Шуров", role: "психиатр-нарколог · психотерапевт", note: "основатель школы, ведёт курс «Новый старт»" },
+    nizova: { name: "Татьяна Низова", role: "врач-психиатр · психотерапевт · нарколог", note: "автор и ведущая курса по СДВГ" },
+    degtyareva: { name: "Ирина Дегтярева", role: "психолог · супервизор", note: "зависимое поведение, созависимость, травма" },
+    pikuleva: { name: "Екатерина Пикулева", role: "практикующий психолог", note: "опора на себя, отношения, границы" },
+    golovanova: { name: "Екатерина Голованова", role: "практикующий психолог", note: "убеждения и сценарии в отношениях" },
+    blinova: { name: "Юлия Блинова", role: "клинический психолог", note: "мысли, чувства, самооценка, стресс" },
+  };
+  const TEAM = {
+    video_zavisimyh: ["shurov"],
+    video_sozavisimyh: ["degtyareva", "shurov"],
+    video_trevoga: ["shurov"],
+    video_sdvg: ["nizova"],
+    kurs_terplu: ["shurov"],
+    kurs_zavisimyh: ["shurov", "nizova", "degtyareva"],
+    konsult_psiholog: ["pikuleva", "golovanova", "blinova"],
+    konsult_psiholog_family: ["pikuleva", "golovanova", "blinova", "degtyareva"],
+    konsult_psihiatr: ["shurov", "nizova"],
+    konsult_shurov: ["shurov"],
+    vip_terapia_8: ["shurov", "nizova"], vip_terapia_4: ["shurov", "nizova"],
+    vip_zavisim_8: ["shurov", "nizova", "degtyareva"], vip_zavisim_4: ["shurov", "nizova", "degtyareva"],
+    vip_sozavisim_8: ["degtyareva", "pikuleva", "golovanova"], vip_sozavisim_4: ["degtyareva", "pikuleva", "golovanova"],
+    vip_psiholog_8: ["pikuleva", "golovanova", "blinova"], vip_psiholog_4: ["pikuleva", "golovanova", "blinova"],
+    detox_moscow: ["shurov", "nizova"], hospital_moscow: ["shurov", "nizova"],
+    free_consult: ["shurov"],
+  };
+
+  const CHIPS = [
+    { id: "all", label: "Все" },
+    { id: "free", label: "Бесплатно" },
+    { id: "video", label: "Видео" },
+    { id: "consult", label: "Приём" },
+    { id: "vip", label: "VIP" },
+    { id: "acute", label: "Срочно" },
+  ];
+  const GROUP_TITLE = {
+    free: "Бесплатно",
+    video: "Видеокурсы",
+    consult: "Консультации",
+    vip: "VIP",
+    acute: "Срочная помощь",
+  };
+  const SITUATIONS = [
+    { id: "video_zavisimyh", line: "Зависимое поведение" },
+    { id: "video_sozavisimyh", line: "Рядом зависимый близкий" },
+    { id: "video_trevoga", line: "Тревога и плохой сон" },
+    { id: "video_sdvg", line: "Хаос дел и внимание" },
+    { id: "konsult_psihiatr", line: "Нужен разбор с врачом" },
+    { id: "detox_moscow", line: "Остро, Москва и область" },
+  ];
+
+  const app = document.getElementById('app');
+  const tabs = document.getElementById('tabs');
+  const back = document.getElementById('back');
+  const buyBar = document.getElementById('buy-bar');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+  const sections = [
+    { name: 'courses', path: '#/', label: 'Каталог', icon: 'library' },
+    { name: 'pick', path: '#/pick', label: 'Подбор', icon: 'compass' },
+    { name: 'school', path: '#/school', label: 'Школа', icon: 'school' }
+  ];
+  const paths = {
+    library: '<rect x="3.3" y="5" width="4.3" height="14.8" rx="1.1"/><path d="M10.8 5.2v14.4"/><rect x="14.5" y="4.7" width="4.4" height="15" rx="1.1" transform="rotate(-12 16.7 12.2)"/>',
+    compass: '<circle cx="12" cy="12" r="8.8"/><path d="m15.9 8.1-2.5 5.3-5.3 2.5 2.5-5.3z"/>',
+    school: '<path d="m2.5 9.2 9.5-5 9.5 5-9.5 4.9zM6.1 11.2v5.3c3.8 2.8 8 2.8 11.8 0v-5.3M21.5 9.5v5.7"/>',
+    video: '<rect x="2.8" y="5.1" width="18.4" height="13.8" rx="3.2"/><path d="m10.4 9 4.9 3-4.9 3z" fill="currentColor" stroke="none"/>',
+    arrow: '<path d="M4.6 12h14.3m-6-5.9 6 5.9-6 5.9"/>',
+    external: '<path d="m6 18 12-12M7.1 6H18v10.9"/>',
+    right: '<path d="m9.2 5.6 6.4 6.4-6.4 6.4"/>',
+    left: '<path d="m14.8 5.6-6.4 6.4 6.4 6.4"/>',
+    check: '<path d="m4.7 12.3 4.7 4.6 9.9-10"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.1"/>',
+    layout: '<rect x="3.7" y="3.7" width="6.8" height="6.8" rx="1.5"/><rect x="13.5" y="3.7" width="6.8" height="6.8" rx="1.5"/><rect x="3.7" y="13.5" width="6.8" height="6.8" rx="1.5"/><rect x="13.5" y="13.5" width="6.8" height="6.8" rx="1.5"/>'
+  };
+  let filter = 'all';
+  let currentPath = '#/';
+  let lastLocation = '';
+  let tg = null;
+
+  function icon(name) {
+    return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[name]}</svg>`;
+  }
+  function esc(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+  }
+  function state() { return history.state?.school || {}; }
+  function remember(values) {
+    try { history.replaceState({ ...history.state, school: { ...state(), ...values } }, ''); } catch { /* Optional inside a local file viewer. */ }
+  }
+  function haptic() {
+    if (!tg || (tg.isVersionAtLeast && !tg.isVersionAtLeast('6.1'))) return;
+    try { tg.HapticFeedback?.selectionChanged(); } catch { /* Older host. */ }
+  }
+  function routeTo(c) { return `#/p/${encodeURIComponent(c.id)}`; }
+  function photo(c, priority = false) {
+    return `<img class="course-photo" src="${esc(c.image)}" width="1400" height="900" alt="" ${priority ? 'fetchpriority="high"' : 'decoding="async"'}>`;
+  }
+  function pill(text, arrow = 'arrow') {
+    return `<span class="cta">${esc(text)}${icon(arrow)}</span>`;
+  }
+  function poster(c) {
+    return `<a class="poster" href="${routeTo(c)}" data-course="${esc(c.id)}">
+      ${photo(c, true)}<div class="poster-shade"></div>
+      <span class="video-tag">${icon('video')}Видеокурс</span>
+      <div class="poster-copy"><h2>${esc(c.card)}</h2><p class="sentence">${esc(c.forWhom)}</p>
+        <div class="poster-foot"><strong>${esc(c.price)}</strong>${pill('О курсе')}</div>
+      </div>
+    </a>`;
+  }
+  function smallCard(c) {
+    return `<a class="mini-card" href="${routeTo(c)}" data-course="${esc(c.id)}">
+      <div class="mini-photo">${photo(c)}</div>
+      <div class="mini-copy"><h2>${esc(c.card)}</h2><p class="sentence">${esc(c.forWhom)}</p>
+        <div class="mini-foot"><strong>${esc(c.price)}</strong><span class="round-arrow">${icon('arrow')}</span></div>
+      </div>
+    </a>`;
+  }
+  function singleCard(c) {
+    return `<a class="single-card" href="${routeTo(c)}" data-course="${esc(c.id)}">
+      <div class="single-photo">${photo(c, true)}</div>
+      <div class="single-copy"><span class="type">${icon('video')}Видеокурс</span><h2>${esc(c.card)}</h2>
+      <p>${esc(c.audience)}</p><div class="single-foot"><strong>${esc(c.price)}</strong>${pill('О курсе')}</div></div>
+    </a>`;
+  }
+  function chooseRow() {
+    return `<a class="assist-row" href="#/pick"><span class="assist-icon">${icon('compass')}</span>
+      <span class="assist-copy"><strong>С чего начать?</strong><small>Подбор по ситуации</small></span>
+      <span class="assist-arrow">${icon('arrow')}</span></a>`;
+  }
+  function countLabel(n) {
+    const n10 = n % 10;
+    const n100 = n % 100;
+    const word = n10 === 1 && n100 !== 11 ? 'продукт' : n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14) ? 'продукта' : 'продуктов';
+    return `${n} ${word}`;
+  }
+  function itemCard(c, index) {
+    const tone = index % 4 === 1 ? ' tone-ecru' : index % 4 === 2 ? ' tone-ink' : '';
+    const lead = index === 0 ? ' is-lead' : '';
+    return `<a class="item${lead}${tone}" href="${routeTo(c)}">
+      <div class="item-copy"><span class="item-kicker">${esc(c.kind)}</span><h2>${esc(c.card)}</h2>
+        <p class="sentence">${esc(c.forWhom)}</p><strong>${esc(c.price)}</strong></div>
+      <div class="item-photo">${photo(c)}</div>
+    </a>`;
+  }
+  function gallery() {
+    const items = filter === 'all' ? PRODUCTS : PRODUCTS.filter(c => c.chip === filter);
+    const chips = filter === 'all' ? ['free', 'video', 'consult', 'vip', 'acute'] : [filter];
+    const group = document.getElementById('course-list');
+    group.className = 'groups';
+    group.innerHTML = chips.map(id => {
+      const list = items.filter(c => c.chip === id);
+      if (!list.length) return '';
+      const title = filter === 'all' ? `<h2 class="group-title">${esc(GROUP_TITLE[id])}</h2>` : '';
+      return `<section class="group">${title}<div class="group-list">${list.map((c, i) => itemCard(c, i)).join('')}</div></section>`;
+    }).join('');
+    document.getElementById('result-count').textContent = countLabel(items.length);
+  }
+  function catalog() {
+    app.innerHTML = `<section class="catalog" aria-labelledby="catalog-title">
+      <h1 class="page-title" id="catalog-title">Каталог</h1>
+      <div class="catalog-tools"><div class="filters" role="group" aria-label="Раздел каталога">${CHIPS.map(chip =>
+        `<button type="button" class="chip" data-f="${esc(chip.id)}" aria-pressed="${chip.id === filter}" aria-controls="course-list">${esc(chip.label)}</button>`
+      ).join('')}</div><span class="result-count" id="result-count" role="status" aria-live="polite"></span></div>
+      <div id="course-list"></div>
+    </section>${chooseRow()}`;
+    gallery();
+  }
+  function setFilter(button) {
+    if (filter === button.dataset.f) return;
+    filter = button.dataset.f;
+    app.querySelectorAll('.chip').forEach(chip => chip.setAttribute('aria-pressed', String(chip === button)));
+    gallery();
+    const bar = button.parentElement;
+    if (bar.scrollWidth > bar.clientWidth) {
+      bar.scrollLeft += button.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - button.offsetWidth) / 2;
+    }
+    remember({ filter });
+    haptic();
+  }
+  function pick() {
+    const cards = SITUATIONS.map(item => {
+      const c = PRODUCTS.find(product => product.id === item.id);
+      return `<a class="pick-card" href="${routeTo(c)}">
+        <div class="pick-photo">${photo(c)}</div>
+        <div class="pick-copy"><h2>${esc(item.line)}</h2><p>${esc(c.card)}</p></div>
+        <span class="pick-arrow">${icon('right')}</span>
+      </a>`;
+    }).join('');
+    app.innerHTML = `<section class="subpage pick-page">
+      <p class="eyebrow">подбор</p>
+      <h1 class="page-title">По ситуации</h1>
+      <p class="page-lead">Шесть частых запросов. Остальное лежит в каталоге.</p>
+      <div class="pick-grid">${cards}</div>
+    </section>`;
+  }
+  function school() {
+    app.innerHTML = `<article class="subpage school-page">
+      <p class="eyebrow">о нас</p>
+      <h1 class="page-title">Школа</h1>
+      <div class="about-panel"><div class="about-logo"><img src="img/logo.png" width="209" height="169" alt="Школа Шурова"></div>
+        <div class="about-copy"><h2>Онлайн-школа доктора Шурова</h2>
+          <p>Онлайн-школа доктора Шурова помогает людям с зависимым поведением, их близким и всем, кто устал жить в тревоге и хаосе. Здесь работают врачи и психологи.</p></div>
+      </div>
+      <div class="school-actions"><a class="assist-row" href="#/"><span class="assist-icon">${icon('library')}</span><span class="assist-copy"><strong>Каталог</strong><small>Все продукты школы</small></span><span class="assist-arrow">${icon('arrow')}</span></a>
+        ${chooseRow()}</div>
+      <div class="school-note">${icon('info')}<p>Видеокурсы не являются медицинской услугой и не заменяют лечение. Если есть угроза жизни, звоните <a href="tel:112">112</a>.</p></div>
+    </article>`;
+  }
+  function openHref(c) { return c.url || 'https://t.me/Shurov_ai_bot'; }
+  function openLabel(c) {
+    if (!c.url && !c.widget) return 'Написать куратору';
+    if (c.free) return 'Открыть';
+    return 'Оплатить';
+  }
+  function pay(c, mobile) {
+    if (c.widget) return `<a class="pay-action cta" href="#payform" data-payform>${esc(openLabel(c))}</a>`;
+    return `<a class="pay-action cta" ${mobile ? '' : 'id="payBtn"'} data-external href="${esc(openHref(c))}" target="_blank" rel="noopener noreferrer">${esc(openLabel(c))} ${icon('external')}</a>`;
+  }
+  function teamHtml(c) {
+    const team = (TEAM[c.id] || []).map((k) => SPECIALISTS[k]).filter(Boolean);
+    if (!team.length) return "";
+    return `<section class="ps-section ps-team"><h2>Специалисты</h2><ul class="ps-list ps-people">${team.map((s) => {
+      const key = Object.keys(SPECIALISTS).find((k) => SPECIALISTS[k] === s);
+      return `<li class="ps-person"><img src="img/team-${key}.webp" alt="${esc(s.name)}" width="56" height="56" loading="lazy" decoding="async">
+        <div><strong>${esc(s.name)}</strong><p class="ps-note">${esc(s.role)}</p><p class="ps-bio">${esc(s.note)}</p></div></li>`;
+    }).join("")}</ul></section>`;
+  }
+  function detail(c) {
+    const backLabel = state().from === '#/pick' ? 'К подбору' : 'К каталогу';
+    back.innerHTML = icon('left');
+    back.setAttribute('aria-label', backLabel);
+    back.href = state().from || '#/';
+    const price = `<div class="price-unit"><small>Стоимость</small><strong>${esc(c.price)}</strong></div>`;
+    const site = c.url && !c.widget ? `<a class="ps-details" id="siteBtn" data-external href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">Подробнее о продукте <span aria-hidden="true">↗</span></a>` : '';
+    app.innerHTML = `<article class="detail">
+      <a class="back-inline" href="${esc(state().from || '#/')}" data-back>${icon('left')}${backLabel}</a>
+      <div class="ps-cover-wrap">${photo(c, true)}</div>
+      <div class="ps-copy">
+        <header class="ps-intro">
+          <p class="ps-kind">${esc(c.kind)}</p>
+          <h1 class="ps-title">${esc(c.title)}</h1>
+          <p class="ps-description">${esc(c.audience)}</p>
+          <p class="ps-facts">${esc(c.note)}</p>
+          <div class="desktop-buy ps-desktop-buy">${price}${pay(c, false)}</div>
+        </header>
+        <section class="ps-section"><h2>Что входит</h2><ul class="ps-list">${c.bullets.map(point =>
+          `<li class="ps-include"><strong>${esc(point)}</strong></li>`
+        ).join('')}</ul></section>
+        ${teamHtml(c)}
+        ${c.widget ? '<section class="ps-section ps-payform" id="payform"><div class="gc-widget"></div></section>' : ''}
+      </div>
+    </article>`;
+    buyBar.innerHTML = `<div class="buy-inner">${price}${pay(c, true)}</div>`;
+    if (c.widget) {
+      const box = app.querySelector('.gc-widget');
+      const sc = document.createElement('script');
+      if (c.wid) sc.id = c.wid;
+      sc.src = 'https://tvoi-shag.online/pl/lite/widget/script?id=' + c.widget;
+      box.appendChild(sc);
+      document.querySelectorAll('[data-payform]').forEach(a => a.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.getElementById('payform')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }));
+    }
+  }
+  function navigate(path, replace = false) {
+    if (path === currentPath) { window.scrollTo(0, 0); return; }
+    remember({ y: window.scrollY, filter });
+    try {
+      if (replace) history.replaceState({ school: {} }, '', path);
+      else history.pushState({ school: { from: currentPath } }, '', path);
+      render();
+    } catch { location.hash = path; }
+  }
+  function goBack() {
+    if (state().from) history.back();
+    else navigate('#/', true);
+  }
+  function syncChrome() {
+    const shade = '#DCE7D4';
+    document.documentElement.dataset.appearance = 'light';
+    if (!tg) return;
+    if (!tg.isVersionAtLeast || tg.isVersionAtLeast('6.1')) {
+      try { tg.setBackgroundColor?.(shade); } catch { /* Old client. */ }
+      try { tg.setHeaderColor?.(tg.isVersionAtLeast && !tg.isVersionAtLeast('6.9') ? 'bg_color' : shade); } catch { /* Old client. */ }
+      try {
+        if (currentPath.startsWith('#/p/')) tg.BackButton?.show();
+        else tg.BackButton?.hide();
+      } catch { /* Old client. */ }
+    }
+    if (tg.isVersionAtLeast?.('7.10')) {
+      try { tg.setBottomBarColor?.(shade); } catch { /* Old client. */ }
+    }
+  }
+  function syncInsets() {
+    for (const edge of ['top', 'bottom', 'left', 'right']) {
+      const safe = Math.max(0, Number(tg?.safeAreaInset?.[edge]) || 0);
+      const content = Math.max(0, Number(tg?.contentSafeAreaInset?.[edge]) || 0);
+      document.documentElement.style.setProperty(`--host-${edge}`, `${safe + content}px`);
+    }
+  }
+  function attachTelegram() {
+    const api = window.Telegram?.WebApp;
+    if (!api || api === tg) return;
+    tg = api;
+    syncChrome();
+    syncInsets();
+    tg.onEvent?.('safeAreaChanged', syncInsets);
+    tg.onEvent?.('contentSafeAreaChanged', syncInsets);
+    tg.onEvent?.('themeChanged', syncChrome);
+    tg.onEvent?.('backButtonClicked', goBack);
+    try { tg.ready?.(); tg.expand?.(); } catch { /* The same catalog works outside Telegram. */ }
+  }
+  function render() {
+    if (lastLocation === location.href) return;
+    const first = !lastLocation;
+    lastLocation = location.href;
+    const hash = location.hash;
+    const id = /^#\/p\/([\w-]+)/.exec(hash)?.[1];
+    const c = PRODUCTS.find(item => item.id === id);
+    if (hash.startsWith('#/p/') && !c) {
+      try { history.replaceState(history.state, '', '#/'); } catch { /* Show the catalog anyway. */ }
+      lastLocation = location.href;
+    }
+    const section = sections.find(item => item.path === hash) || sections[0];
+    currentPath = c ? routeTo(c) : section.path;
+    if (currentPath === '#/' && CHIPS.some(chip => chip.id === state().filter)) filter = state().filter;
+    buyBar.innerHTML = '';
+    back.hidden = !c;
+    document.body.dataset.view = c ? 'detail' : section.name;
+    document.getElementById('bar-title').textContent = c ? c.card : section.label;
+    document.title = `${c?.card || section.label} · школа доктора Шурова`;
+    if (c) detail(c);
+    else if (section.name === 'pick') pick();
+    else if (section.name === 'school') school();
+    else catalog();
+    const selected = c ? (state().from === '#/pick' ? 1 : 0) : sections.indexOf(section);
+    tabs.style.setProperty('--tab-index', String(selected));
+    tabs.querySelectorAll('a').forEach((a, i) => {
+      if (i === selected) a.setAttribute('aria-current', c ? 'location' : 'page');
+      else a.removeAttribute('aria-current');
+    });
+    syncChrome();
+    if (!first) app.focus({ preventScroll: true });
+    window.scrollTo(0, state().y || 0);
+  }
+
+  tabs.innerHTML = `<span class="tab-indicator" aria-hidden="true"></span>${sections.map(item =>
+    `<a data-tab="${item.name}" href="${item.path}">${icon(item.icon)}<span>${item.label}</span></a>`
+  ).join('')}`;
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = event.target.closest('button,a');
+    if (!target) return;
+    if (target.matches('.skip')) {
+      event.preventDefault();
+      app.focus();
+      return;
+    }
+    if (target.hasAttribute('data-f')) return setFilter(target);
+    if (target.hasAttribute('data-back')) {
+      event.preventDefault();
+      haptic();
+      return goBack();
+    }
+    if (target.hasAttribute('data-external')) {
+      haptic();
+      if (tg?.openLink) {
+        try {
+          tg.openLink(target.href, { try_instant_view: false });
+          event.preventDefault();
+        } catch { /* Use the real link if the host cannot open it. */ }
+      }
+      return;
+    }
+    const href = target.getAttribute('href');
+    if (!href?.startsWith('#/')) return;
+    event.preventDefault();
+    haptic();
+    navigate(href);
+  });
+  app.addEventListener('keydown', event => {
+    if (!event.target.matches('.chip') || !['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const chips = [...app.querySelectorAll('.chip')];
+    const adjacent = chips.indexOf(event.target) + (event.key === 'ArrowRight' ? 1 : -1);
+    const index = event.key === 'Home' ? 0 : event.key === 'End' ? chips.length - 1 : (adjacent + chips.length) % chips.length;
+    chips[index].focus({ preventScroll: true });
+    setFilter(chips[index]);
+  });
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.addEventListener('scroll', () => {
+    document.body.classList.toggle('is-scrolled', window.scrollY > 28);
+  }, { passive: true });
+  window.addEventListener('popstate', render);
+  window.addEventListener('hashchange', render);
+  window.addEventListener('pagehide', () => remember({ y: window.scrollY }));
+  window.addEventListener('school:telegram-ready', attachTelegram);
+  if (prefersDark.addEventListener) prefersDark.addEventListener('change', syncChrome);
+  else prefersDark.addListener(syncChrome);
+  render();
+  attachTelegram();
+})();
