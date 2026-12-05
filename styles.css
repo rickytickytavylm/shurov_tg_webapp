@@ -1123,3 +1123,11 @@ body[data-view="detail"] {
 .ps-team .ps-person { align-items: center; text-align: center; }
 .ps-team .ps-person img { margin-inline: auto; }
 .ps-team .ps-people { gap: 34px; }
+
+/* catalog cards: consistent text levels across cards */
+.item { gap: 10px; }
+.item-copy { flex: 1 1 auto; display: flex; flex-direction: column; }
+.item h2 { min-height: 2.3em; }
+.item.is-lead h2 { min-height: 0; }
+.item p { min-height: 1.3em; }
+.item strong { margin-top: auto; padding-top: 6px; }
