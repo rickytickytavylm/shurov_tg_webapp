@@ -1131,3 +1131,49 @@ body[data-view="detail"] {
 .item.is-lead h2 { min-height: 0; }
 .item p { min-height: 1.3em; }
 .item strong { margin-top: auto; padding-top: 6px; }
+
+/* ── форма оплаты GetCourse: модальная шторка поверх страницы ── */
+body.sheet-lock { overflow: hidden; }
+.sheet {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 14px;
+  background: rgba(20, 33, 12, 0.55);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.sheet.on { display: flex; }
+.sheet-card {
+  width: min(640px, 100%);
+  margin: auto;
+  padding: 20px 18px 24px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 20px;
+  box-shadow: 0 24px 80px -20px rgba(20, 33, 12, 0.5);
+}
+.sheet-card h2 {
+  margin: 0;
+  font-size: clamp(22px, 4vw, 30px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  padding-right: 72px;
+}
+.sheet-x {
+  float: right;
+  border: 0;
+  background: transparent;
+  color: var(--quiet);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 6px 4px;
+}
+.pay-mount { margin-top: 14px; min-height: 220px; }
+.pay-mount iframe { max-width: 100%; border-radius: 12px; }

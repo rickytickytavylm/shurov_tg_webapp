@@ -32,7 +32,7 @@
       document.head.appendChild(sdk);
     })();
   </script>
-  <script defer src="app.js?v=7"></script>
+  <script defer src="app.js?v=8"></script>
 </head>
 <body>
   <a class="skip" href="#app">К содержанию</a>
@@ -46,5 +46,12 @@
   </main>
   <nav class="tabs" id="tabs" aria-label="Разделы"></nav>
   <div id="buy-bar"></div>
+  <div class="sheet" id="sheet-pay" aria-hidden="true">
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="pay-title">
+      <button class="sheet-x" type="button" data-close>закрыть</button>
+      <h2 id="pay-title">Оплата</h2>
+      <div class="pay-mount" id="gc-mount"></div>
+    </div>
+  </div>
 </body>
 </html>

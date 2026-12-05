@@ -495,7 +495,7 @@
     return 'Оплатить';
   }
   function pay(c, mobile) {
-    if (c.widget) return `<a class="pay-action cta" href="#payform" data-payform>${esc(openLabel(c))}</a>`;
+    if (c.widget) return `<a class="pay-action cta" href="#pay" data-payopen>${esc(openLabel(c))}</a>`;
     return `<a class="pay-action cta" ${mobile ? '' : 'id="payBtn"'} data-external href="${esc(openHref(c))}" target="_blank" rel="noopener noreferrer">${esc(openLabel(c))} ${icon('external')}</a>`;
   }
   function teamHtml(c) {
@@ -506,6 +506,44 @@
       return `<li class="ps-person"><img src="img/team-${key}.webp" alt="${esc(s.name)}" width="56" height="56" loading="lazy" decoding="async">
         <div><strong>${esc(s.name)}</strong><p class="ps-note">${esc(s.role)}</p><p class="ps-bio">${esc(s.note)}</p></div></li>`;
     }).join("")}</ul></section>`;
+  }
+  const sheet = document.getElementById('sheet-pay');
+  const gcMount = document.getElementById('gc-mount');
+  const payTitle = document.getElementById('pay-title');
+  let payKey = '';
+  function closePay() {
+    if (!sheet) return;
+    sheet.classList.remove('on');
+    sheet.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('sheet-lock');
+  }
+  function mountWidget(c) {
+    if (!gcMount) return;
+    if (payKey === c.id && gcMount.querySelector('iframe')) return;
+    gcMount.replaceChildren();
+    payKey = c.id;
+    const sc = document.createElement('script');
+    if (c.wid) sc.id = c.wid;
+    sc.src = 'https://tvoi-shag.online/pl/lite/widget/script?id=' + c.widget;
+    sc.onload = () => {
+      const f = window['startWidget' + c.wid];
+      if (typeof f === 'function') f();
+      else document.dispatchEvent(new Event('StartWidget' + c.wid));
+    };
+    gcMount.appendChild(sc);
+  }
+  function openPay(c) {
+    if (!sheet) return;
+    if (payTitle) payTitle.textContent = c.card || c.title || 'Оплата';
+    sheet.classList.add('on');
+    sheet.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('sheet-lock');
+    mountWidget(c);
+  }
+  if (sheet) {
+    sheet.addEventListener('click', (e) => { if (e.target === sheet) closePay(); });
+    sheet.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closePay));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePay(); });
   }
   function detail(c) {
     const backLabel = state().from === '#/pick' ? 'К подбору' : 'К каталогу';
@@ -529,24 +567,13 @@
           `<li class="ps-include"><strong>${esc(point)}</strong></li>`
         ).join('')}</ul></section>
         ${teamHtml(c)}
-        ${c.widget ? '<section class="ps-section ps-payform" id="payform"><div class="gc-widget"></div></section>' : ''}
       </div>
     </article>`;
     buyBar.innerHTML = `<div class="buy-inner">${price}${pay(c, true)}</div>`;
     if (c.widget) {
-      const box = app.querySelector('.gc-widget');
-      const sc = document.createElement('script');
-      if (c.wid) sc.id = c.wid;
-      sc.src = 'https://tvoi-shag.online/pl/lite/widget/script?id=' + c.widget;
-      sc.onload = () => {
-        const f = window['startWidget' + c.wid];
-        if (typeof f === 'function') f();
-        else document.dispatchEvent(new Event('StartWidget' + c.wid));
-      };
-      box.appendChild(sc);
-      document.querySelectorAll('[data-payform]').forEach(a => a.addEventListener('click', (e) => {
+      document.querySelectorAll('[data-payopen]').forEach(a => a.addEventListener('click', (e) => {
         e.preventDefault();
-        document.getElementById('payform')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        openPay(c);
       }));
     }
   }
