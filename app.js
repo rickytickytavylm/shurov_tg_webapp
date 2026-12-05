@@ -538,6 +538,11 @@
       const sc = document.createElement('script');
       if (c.wid) sc.id = c.wid;
       sc.src = 'https://tvoi-shag.online/pl/lite/widget/script?id=' + c.widget;
+      sc.onload = () => {
+        const f = window['startWidget' + c.wid];
+        if (typeof f === 'function') f();
+        else document.dispatchEvent(new Event('StartWidget' + c.wid));
+      };
       box.appendChild(sc);
       document.querySelectorAll('[data-payform]').forEach(a => a.addEventListener('click', (e) => {
         e.preventDefault();
