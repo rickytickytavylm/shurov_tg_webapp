@@ -9,8 +9,8 @@
   --line: rgba(20,33,12,.10);
   --rail: rgba(245,243,232,.9);
   --soft: rgba(20,33,12,.06);
-  --accent: #2E6B50;
-  --accent-soft: rgba(169,203,139,.38);
+  --accent: #14210C;
+  --accent-soft: rgba(20,33,12,.12);
   --ecru: #A9CB8B;
   --guide: #F5F3E8;
   --guide-line: rgba(20,33,12,.10);
@@ -39,8 +39,8 @@
   --quiet: rgba(20,33,12,.55);
   --line: rgba(20,33,12,.10);
   --soft: rgba(20,33,12,.06);
-  --accent: #2E6B50;
-  --accent-soft: rgba(169,203,139,.38);
+  --accent: #14210C;
+  --accent-soft: rgba(20,33,12,.12);
   --key: #14210C;
   --on-key: #E6EFE0;
   --glass: rgba(245,243,232,.88);
@@ -59,8 +59,8 @@ body {
   color: var(--ink);
   background:
     radial-gradient(ellipse at 0% 0%, rgba(245,243,232,.85), transparent 42%),
-    radial-gradient(ellipse at 100% 8%, rgba(169,203,139,.34), transparent 36%),
-    linear-gradient(168deg, #DCE7D4 0%, #E9EFDC 46%, #F0E7D2 100%);
+    radial-gradient(ellipse at 100% 8%, rgba(20,33,12,.07), transparent 36%),
+    linear-gradient(168deg, #E0E3D6 0%, #EBEDDF 46%, #F0E8D4 100%);
   font: 400 1rem/1.45 Onest, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -202,7 +202,7 @@ body[data-view="detail"] .masthead .back { display: inline-flex; }
 .filters { display: flex; gap: 8px; min-width: 0; padding-right: 18px; overflow-x: auto; scrollbar-width: none; }
 .filters::-webkit-scrollbar { display: none; }
 .chip { display: flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 16px; flex: none; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1; white-space: nowrap; border-radius: 999px; background: rgba(245,243,232,.78); }
-.chip[aria-pressed="true"] { color: var(--ink); background: var(--ecru); }
+.chip[aria-pressed="true"] { color: var(--on-key); background: var(--key); }
 .chip:focus-visible { outline-offset: 2px; }
 .result-count { flex: none; margin-left: auto; font-size: .86rem; font-variant-numeric: tabular-nums; color: var(--quiet); }
 .groups { display: grid; gap: 28px; }
