@@ -405,7 +405,7 @@
   }
   function itemCard(c, index) {
     const tone = index % 4 === 1 ? ' tone-ecru' : index % 4 === 2 ? ' tone-ink' : '';
-    const lead = index === 0 ? ' is-lead' : '';
+    const lead = (index === 0 || c.chip === 'acute') ? ' is-lead' : '';
     return `<a class="item${lead}${tone}" href="${routeTo(c)}">
       <div class="item-photo">${photo(c)}</div>
       <div class="item-copy"><span class="item-kicker">${esc(c.kind)}</span><h2>${esc(c.card)}</h2>
