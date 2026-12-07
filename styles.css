@@ -1196,11 +1196,7 @@ body.sheet-lock { overflow: hidden; }
 .group-list .item-copy { padding: 0 4px; }
 
 /* ── главная: тёмный ink-градиент сверху → белый (стиль apple-clean) ── */
-body[data-view="courses"], body[data-view="detail"] {
-  background:
-    linear-gradient(180deg, #BFDFCB 0px, #CDE7D5 80px, #DAEDDF 150px, #E7F1E7 215px, #F2F6EF 275px, #FFFFFF 345px);
-  background-repeat: no-repeat;
-}
+body[data-view="courses"], body[data-view="detail"] { background: #FFFFFF; }
 body[data-view="courses"] .catalog-tools {
   background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.6));
   -webkit-backdrop-filter: blur(14px);
