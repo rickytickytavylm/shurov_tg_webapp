@@ -57,10 +57,7 @@ body {
   min-height: 100dvh;
   margin: 0;
   color: var(--ink);
-  background:
-    radial-gradient(ellipse at 0% 0%, rgba(245,243,232,.85), transparent 42%),
-    radial-gradient(ellipse at 100% 8%, rgba(20,33,12,.07), transparent 36%),
-    linear-gradient(168deg, #E0E3D6 0%, #EBEDDF 46%, #F0E8D4 100%);
+  background: #FFFFFF;
   font: 400 1rem/1.45 Onest, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -1197,3 +1194,25 @@ body.sheet-lock { overflow: hidden; }
   pointer-events: none;
 }
 .group-list .item-copy { padding: 0 4px; }
+
+/* ── главная: тёмный ink-градиент сверху → белый (стиль apple-clean) ── */
+body[data-view="courses"] {
+  background:
+    linear-gradient(180deg, #14210C 0px, #223517 65px, #41593A 125px, #7D8F70 190px, #C7CDBC 255px, #EFF0E9 295px, #FFFFFF 330px);
+  background-repeat: no-repeat;
+}
+body[data-view="courses"] .page-title { color: var(--on-key); }
+body[data-view="courses"] .catalog-tools {
+  background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.6));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  padding-inline: 8px;
+}
+/* белые карточки на главной */
+body[data-view="courses"] .group-list .item {
+  background: #FFFFFF;
+  box-shadow: 0 10px 28px rgba(20, 33, 12, .10);
+}
+body[data-view="courses"] .group-list .item.tone-ecru,
+body[data-view="courses"] .group-list .item.tone-ink { background: #FFFFFF; }
