@@ -1196,12 +1196,11 @@ body.sheet-lock { overflow: hidden; }
 .group-list .item-copy { padding: 0 4px; }
 
 /* ── главная: тёмный ink-градиент сверху → белый (стиль apple-clean) ── */
-body[data-view="courses"] {
+body[data-view="courses"], body[data-view="detail"] {
   background:
-    linear-gradient(180deg, #14210C 0px, #223517 65px, #41593A 125px, #7D8F70 190px, #C7CDBC 255px, #EFF0E9 295px, #FFFFFF 330px);
+    linear-gradient(180deg, #C7FA9E 0px, #D3F7B4 75px, #E2F9CE 145px, #EDFBE0 210px, #F6FDEE 270px, #FFFFFF 340px);
   background-repeat: no-repeat;
 }
-body[data-view="courses"] .page-title { color: var(--on-key); }
 body[data-view="courses"] .catalog-tools {
   background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.6));
   -webkit-backdrop-filter: blur(14px);
