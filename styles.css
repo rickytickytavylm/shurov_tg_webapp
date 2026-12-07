@@ -1198,7 +1198,7 @@ body.sheet-lock { overflow: hidden; }
 /* ── главная: тёмный ink-градиент сверху → белый (стиль apple-clean) ── */
 body[data-view="courses"], body[data-view="detail"] {
   background:
-    linear-gradient(180deg, #C7FA9E 0px, #D3F7B4 75px, #E2F9CE 145px, #EDFBE0 210px, #F6FDEE 270px, #FFFFFF 340px);
+    linear-gradient(180deg, #BFDFCB 0px, #CDE7D5 80px, #DAEDDF 150px, #E7F1E7 215px, #F2F6EF 275px, #FFFFFF 345px);
   background-repeat: no-repeat;
 }
 body[data-view="courses"] .catalog-tools {
