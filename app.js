@@ -802,6 +802,8 @@
   }
   let testAnswers = {};
   let currentTestId = '';
+  let testStep = 0;
+  let testDone = false;
   function testResultFor(testId, answers) {
     const vals = testAnswersOrder(testId).map(i => answers[i]);
     if (vals.some(v => v === undefined || v === null)) {
@@ -819,46 +821,52 @@
     const t = TESTS[testId];
     if (!t) { navigate('#/', true); return; }
     const optVal = el => el.dataset.v === 'null' ? null : Number(el.dataset.v);
-    const filledCount = () => testAnswersOrder(testId).filter(i => testAnswers[i] !== undefined && testAnswers[i] !== null).length;
-    const answered = testAnswersOrder(testId).filter(i => testAnswers[i] !== undefined && testAnswers[i] !== null);
     const result = testResultFor(testId, testAnswers);
-    const minFilled = t.allowPartial ? 1 : t.questions.length;
-    if (!result) {
-      app.innerHTML = `<section class="subpage test-page">
-        <p class="eyebrow">тест</p>
-        <h1 class="page-title">${esc(t.title)}</h1>
-        <p class="page-lead">${esc(t.intro)}</p>
+    if (!(testDone && result)) {
+      const total = t.questions.length;
+      const qi = Math.min(Math.max(testStep, 0), total - 1);
+      testStep = qi;
+      const last = qi === total - 1;
+      const picked = testAnswers[qi] !== undefined;
+      const canFinish = last && picked && !!testResultFor(testId, testAnswers);
+      app.innerHTML = `<section class="subpage test-page" id="test-step">
+        <p class="test-kicker">${esc(t.title)}</p>
+        <p class="test-progress">Вопрос ${qi + 1} из ${total}</p>
+        <div class="test-bar" role="progressbar" aria-valuenow="${qi + 1}" aria-valuemin="1" aria-valuemax="${total}" aria-label="Ход теста"><span style="width:${((qi + 1) / total) * 100}%"></span></div>
         <p class="test-instruction">${esc(t.instruction)}</p>
-        <form id="test-form" novalidate>
-          ${t.questions.map((q, qi) => `<fieldset class="test-q">
-            <legend><span class="test-q-num">${qi + 1}</span> ${esc(q)}</legend>
-            <div class="test-opts">${t.options.map(o => `<button type="button" class="test-opt" data-q="${qi}" data-v="${o.value}" aria-pressed="${testAnswers[qi] === o.value}">${esc(o.label)}</button>`).join('')}</div>
-          </fieldset>`).join('')}
-          <div class="test-actions">
-            <span class="result-count" id="test-count">${answered.length} из ${t.questions.length}</span>
-            <button class="pay-action cta" type="submit" ${answered.length < minFilled ? 'disabled' : ''}>Показать результат</button>
-          </div>
-        </form>
+        <h1 class="test-question">${esc(t.questions[qi])}</h1>
+        <div class="test-opts" role="radiogroup" aria-label="Варианты ответа">${t.options.map(o => `<button type="button" class="test-opt" data-v="${o.value}" aria-pressed="${testAnswers[qi] === o.value}"><span class="test-mark" aria-hidden="true"></span><span>${esc(o.label)}</span></button>`).join('')}</div>
+        <div class="test-nav">
+          <button type="button" class="test-prev" data-test-prev ${qi === 0 ? 'disabled' : ''}>Назад</button>
+          <button type="button" class="test-next" data-test-next ${(last ? !canFinish : !picked) ? 'disabled' : ''}>${last ? 'Показать результат' : 'Дальше'}</button>
+        </div>
         <p class="test-note">Тест не ставит диагноз. Если прямо сейчас есть угроза жизни — звоните <a href="tel:112">112</a>.</p>
       </section>`;
-      const form = document.getElementById('test-form');
-      form.addEventListener('click', (e) => {
-        const btn = e.target.closest('.test-opt');
-        if (!btn) return;
-        const qi = Number(btn.dataset.q), v = optVal(btn);
-        testAnswers[qi] = testAnswers[qi] === v ? null : v;
-        form.querySelectorAll(`.test-opt[data-q="${qi}"]`).forEach(b => b.setAttribute('aria-pressed', String(optVal(b) === testAnswers[qi])));
-        const n = testAnswersOrder(testId).filter(i => testAnswers[i] !== undefined && testAnswers[i] !== null).length;
-        const cnt = document.getElementById('test-count');
-        if (cnt) cnt.textContent = `${n} из ${TESTS[testId].questions.length}`;
-        const submit = form.querySelector('button[type="submit"]');
-        if (submit) submit.disabled = n < minFilled;
+      const step = document.getElementById('test-step');
+      const showStep = (n) => { testStep = n; remember({ y: 0 }); lastLocation = ''; render(); };
+      step.addEventListener('click', (e) => {
+        const opt = e.target.closest('.test-opt');
+        if (opt) {
+          testAnswers[qi] = optVal(opt);
+          step.querySelectorAll('.test-opt').forEach(b => b.setAttribute('aria-pressed', String(optVal(b) === testAnswers[qi])));
+          const next = step.querySelector('[data-test-next]');
+          const ready = last ? !!testResultFor(testId, testAnswers) : true;
+          if (next) next.disabled = !ready;
+          haptic();
+          return;
+        }
+        if (e.target.closest('[data-test-prev]')) {
+          if (qi > 0) { haptic(); showStep(qi - 1); }
+          return;
+        }
+        const next = e.target.closest('[data-test-next]');
+        if (!next || next.disabled) return;
         haptic();
-      });
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const r = testResultFor(testId, testAnswers);
-        if (r) { haptic(); lastLocation = ''; render(); }
+        if (!last) { showStep(qi + 1); return; }
+        testDone = true;
+        remember({ y: 0 });
+        lastLocation = '';
+        render();
       });
       return;
     }
@@ -1074,7 +1082,7 @@
     const testId = /^#\/test\/([\w-]+)/.exec(hash)?.[1];
     const id = /^#\/p\/([\w-]+)/.exec(hash)?.[1];
     const c = PRODUCTS.find(item => item.id === id);
-    if (testId && testId !== currentTestId) { testAnswers = {}; currentTestId = testId; }
+    if (testId && testId !== currentTestId) { testAnswers = {}; currentTestId = testId; testStep = 0; testDone = false; }
     if (hash.startsWith('#/p/') && !c) {
       try { history.replaceState(history.state, '', '#/'); } catch { /* Show the catalog anyway. */ }
       lastLocation = location.href;
