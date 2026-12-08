@@ -623,6 +623,33 @@
   function remember(values) {
     try { history.replaceState({ ...history.state, school: { ...state(), ...values } }, ''); } catch { /* Optional inside a local file viewer. */ }
   }
+  function place() {
+    return {
+      y: window.scrollY,
+      rails: [...document.querySelectorAll('.rail')].map(el => el.scrollLeft)
+    };
+  }
+  function restorePlace() {
+    const here = state();
+    const y = Number.isFinite(Number(here.y)) ? Number(here.y) : 0;
+    const saved = Array.isArray(here.rails) ? here.rails : null;
+    const apply = () => {
+      window.scrollTo(0, y);
+      if (!saved) return;
+      document.querySelectorAll('.rail').forEach((el, i) => {
+        if (typeof saved[i] === 'number') el.scrollLeft = saved[i];
+      });
+    };
+    apply();
+    requestAnimationFrame(() => requestAnimationFrame(apply));
+    setTimeout(() => {
+      if (y > 24 && window.scrollY < 8) window.scrollTo(0, y);
+      if (!saved) return;
+      document.querySelectorAll('.rail').forEach((el, i) => {
+        if (saved[i] > 16 && Math.abs(el.scrollLeft - saved[i]) > 8) el.scrollLeft = saved[i];
+      });
+    }, 60);
+  }
   function haptic() {
     if (!tg || (tg.isVersionAtLeast && !tg.isVersionAtLeast('6.1'))) return;
     try { tg.HapticFeedback?.selectionChanged(); } catch { /* Older host. */ }
@@ -714,7 +741,7 @@
       <div class="seg" role="group" aria-label="Количество встреч">${variants.map(v =>
         `<button type="button" class="seg-btn${v === first ? ' is-on' : ''}" data-p="${esc(v.id)}" data-price="${esc(v.price)}" data-note="${esc(v.note)}">${v.id.endsWith('_4') ? '4 встречи' : '8 встреч'}</button>`).join('')}</div>
       <strong class="vip-price">${esc(first.price)}</strong>
-      <a class="vip-go" href="${routeTo(first)}">Подробнее</a>
+      <a class="vip-go" href="${routeTo(first)}" data-course="${esc(first.id)}">Подробнее</a>
     </article>`;
   }
   function gallery() {
@@ -787,7 +814,7 @@
   function pick() {
     const cards = SITUATIONS.map(item => {
       const c = PRODUCTS.find(product => product.id === item.id);
-      return `<a class="pick-card" href="${routeTo(c)}">
+      return `<a class="pick-card" href="${routeTo(c)}" data-course="${esc(c.id)}">
         <div class="pick-photo">${photo(c)}</div>
         <div class="pick-copy"><h2>${esc(item.line)}</h2><p>${esc(c.card)}</p></div>
         <span class="pick-arrow">${icon('right')}</span>
@@ -875,7 +902,7 @@
       if (a.to.startsWith('tel:')) return `<a class="${a === result.primary ? 'pay-action cta' : 'test-alt'}" href="${esc(a.to)}">${esc(a.label)}</a>`;
       const c = PRODUCTS.find(p => p.id === a.to);
       if (!c) return '';
-      return `<a class="${a === result.primary ? 'pay-action cta' : 'test-alt'}" href="${routeTo(c)}">${esc(a.label)}</a>`;
+      return `<a class="${a === result.primary ? 'pay-action cta' : 'test-alt'}" href="${routeTo(c)}" data-course="${esc(c.id)}">${esc(a.label)}</a>`;
     };
     app.innerHTML = `<section class="subpage test-page">
       <p class="eyebrow">результат</p>
@@ -1026,9 +1053,11 @@
       openLead(c);
     }));
   }
-  function navigate(path, replace = false) {
+  function navigate(path, replace = false, focusId = '') {
     if (path === currentPath) { window.scrollTo(0, 0); return; }
-    remember({ y: window.scrollY, filter, freeOnly });
+    const snap = place();
+    if (focusId) snap.focusId = focusId;
+    remember({ ...snap, filter, freeOnly });
     try {
       if (replace) history.replaceState({ school: {} }, '', path);
       else history.pushState({ school: { from: currentPath } }, '', path);
@@ -1047,7 +1076,7 @@
       try { tg.setBackgroundColor?.(shade); } catch { /* Old client. */ }
       try { tg.setHeaderColor?.(tg.isVersionAtLeast && !tg.isVersionAtLeast('6.9') ? 'bg_color' : shade); } catch { /* Old client. */ }
       try {
-        if (currentPath.startsWith('#/p/')) tg.BackButton?.show();
+        if (currentPath.startsWith('#/p/') || currentPath.startsWith('#/test/')) tg.BackButton?.show();
         else tg.BackButton?.hide();
       } catch { /* Old client. */ }
     }
@@ -1088,7 +1117,7 @@
       lastLocation = location.href;
     }
     const section = sections.find(item => item.path === hash) || sections[0];
-    currentPath = c ? routeTo(c) : section.path;
+    currentPath = c ? routeTo(c) : testId ? `#/test/${testId}` : section.path;
     if (currentPath === '#/') {
       if (AUD_CHIPS.some(chip => chip.id === state().filter)) filter = state().filter;
       if (state().freeOnly !== undefined) freeOnly = !!state().freeOnly;
@@ -1111,7 +1140,7 @@
     });
     syncChrome();
     if (!first) app.focus({ preventScroll: true });
-    window.scrollTo(0, state().y || 0);
+    restorePlace();
   }
 
   tabs.innerHTML = `<span class="tab-indicator" aria-hidden="true"></span>${sections.map(item =>
@@ -1162,7 +1191,7 @@
     if (!href?.startsWith('#/')) return;
     event.preventDefault();
     haptic();
-    navigate(href);
+    navigate(href, false, target.closest('[data-course]')?.dataset.course || '');
   });
   app.addEventListener('click', event => {
     const seg = event.target.closest('.seg-btn');
@@ -1172,7 +1201,10 @@
       const price = card?.querySelector('.vip-price');
       const go = card?.querySelector('.vip-go');
       if (price) price.textContent = seg.dataset.price;
-      if (go) go.setAttribute('href', '#/p/' + encodeURIComponent(seg.dataset.p));
+      if (go) {
+        go.setAttribute('href', '#/p/' + encodeURIComponent(seg.dataset.p));
+        go.dataset.course = seg.dataset.p;
+      }
       haptic();
       return;
     }
@@ -1199,7 +1231,7 @@
   }, { passive: true });
   window.addEventListener('popstate', render);
   window.addEventListener('hashchange', render);
-  window.addEventListener('pagehide', () => remember({ y: window.scrollY }));
+  window.addEventListener('pagehide', () => remember(place()));
   window.addEventListener('school:telegram-ready', attachTelegram);
   if (prefersDark.addEventListener) prefersDark.addEventListener('change', syncChrome);
   else prefersDark.addListener(syncChrome);
