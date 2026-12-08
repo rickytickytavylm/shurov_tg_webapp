@@ -103,7 +103,11 @@ body[data-view="detail"] .masthead {
   top: 0;
   left: 0;
   right: 0;
-  padding: calc(8px + var(--safe-top)) 16px 0;
+  padding: calc(8px + var(--safe-top)) 16px 8px;
+  background: #fff;
+}
+body.is-scrolled[data-view="detail"] .masthead {
+  box-shadow: 0 1px 0 rgba(20,33,12,.1);
 }
 .identity, .masthead .back { pointer-events: auto; }
 .identity {
@@ -146,7 +150,7 @@ body[data-view="detail"] .masthead {
 }
 body.is-scrolled[data-view="detail"] .bar-title,
 body.is-scrolled[data-view="pick"] .bar-title,
-body.is-scrolled[data-view="school"] .bar-title { opacity: 1; }
+body.is-scrolled[data-view="school"] .bar-title { opacity: 1; color: #14210C; }
 .tabs {
   position: fixed;
   z-index: 40;
