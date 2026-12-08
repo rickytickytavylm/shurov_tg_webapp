@@ -7,8 +7,8 @@
       card: "Бесплатный разговор с куратором",
       title: "Бесплатная консультация",
       price: "бесплатно", free: true,
-      image: "img/cover-desk.webp",
-      forWhom: "с чего начать поиск помощи",
+      image: "img/cover-curator.webp",
+      forWhom: "если пока неясно, с чего начать",
       audience: "Если вы пока не знаете, какой специалист или формат подойдёт вам или близкому, начать можно с разговора с куратором.",
       bullets: ["короткий разговор о вашей ситуации", "подбор направления для обращения", "ответы на вопросы о формате"],
       note: "Куратор клиники связывается по телефону после заявки и обсуждает с вами подходящие варианты помощи.",
@@ -19,7 +19,7 @@
       card: "Тест на уровень тревоги",
       title: "Тест по тревоге",
       price: "бесплатно", free: true,
-      image: "img/cover-notes.webp",
+      image: "img/cover-anxiety-test.webp",
       forWhom: "как часто вы чувствуете тревогу",
       audience: "Если тревога, сильный страх или напряжение стали появляться чаще, ответьте на несколько вопросов о том, как вы себя чувствуете.",
       bullets: ["короткие вопросы о самочувствии", "оценка выраженности тревоги по ответам", "пояснение к результату теста"],
@@ -31,7 +31,7 @@
       card: "Тест на признаки СДВГ",
       title: "Тест по СДВГ",
       price: "бесплатно", free: true,
-      image: "img/cover-plan.webp",
+      image: "img/cover-desk.webp",
       forWhom: "когда рассеянность мешает в быту",
       audience: "Анкета для взрослых, которые часто откладывают начало дел, теряют нить задачи или забывают о договорённостях и хотят оценить эти трудности.",
       bullets: ["вопросы об отвлечениях и забывчивости", "ситуации, связанные с началом дел", "подсказки после заполнения анкеты"],
@@ -42,7 +42,7 @@
       card: "Тест «Нагрузка и самочувствие»",
       title: "Тест по стрессу",
       price: "бесплатно", free: true,
-      image: "img/cover-desk.webp",
+      image: "img/cover-stress.webp",
       forWhom: "когда усталость и раздражение стали нормой",
       audience: "Десять вопросов о повторяющихся трудностях за последние две недели: сон, концентрация, эмоции, нагрузка. Анкета для самонаблюдения, не диагноз.",
       bullets: ["десять коротких вопросов", "частота трудностей, а не балл болезни", "подсказка, с чего начать"],
@@ -53,7 +53,7 @@
       card: "Тест «Еда и тело»",
       title: "Тест по отношениям с едой",
       price: "бесплатно", free: true,
-      image: "img/cover-room.webp",
+      image: "img/cover-eating.webp",
       forWhom: "когда вес и еда занимают слишком много мыслей",
       audience: "Восемь вопросов о напряжении в отношениях с едой и телом за последние четыре недели. Можно пропустить любой вопрос. Анкета не определяет наличие РПП.",
       bullets: ["вопросы о еде, весе и теле", "можно пропускать вопросы", "мягкая рекомендация следующего шага"],
@@ -64,7 +64,7 @@
       card: "Тест «Как вы в отношениях»",
       title: "Тест про близкие отношения",
       price: "бесплатно", free: true,
-      image: "img/cover-family.webp",
+      image: "img/cover-relations.webp",
       forWhom: "когда в отношениях с близким тяжело",
       audience: "Десять вопросов о границах, контроле и усталости рядом с близким человеком. Отвечайте о себе — тест не ставит диагноз ни вам, ни партнеру.",
       bullets: ["вопросы о границах и контроле", "о том, что забирает ваши силы", "варианты поддержки после результата"],
@@ -75,7 +75,7 @@
       card: "Тест «Алкоголь и самочувствие»",
       title: "Тест про алкоголь",
       price: "бесплатно", free: true,
-      image: "img/cover-lake.webp",
+      image: "img/cover-alcohol.webp",
       forWhom: "когда алкоголь стал способом справляться",
       audience: "Десять вопросов о роли алкоголя за последние 12 месяцев. Анкета не определяет зависимость и её стадию, но поможет заметить, что стоит обсудить с врачом.",
       bullets: ["вопросы о контроле и самочувствии", "важное предупреждение про отмену", "подсказка по следующему шагу"],
@@ -137,7 +137,7 @@
       card: "Внутренний мир и эмоции",
       title: "Курс для зависимых",
       price: "39 990 ₽",
-      image: "img/cover-forest.webp",
+      image: "img/cover-group.webp",
       forWhom: "групповые встречи и поддержка психолога",
       audience: "Программа для тех, кто хочет разобраться, как связаны тяга и сильные эмоции, и попробовать новые способы справляться с ними при поддержке психолога.",
       bullets: ["эмоции, которые предшествуют употреблению", "как справляться с одиночеством без употребления", "видео и задания между встречами", "чат поддержки участников программы"],
@@ -173,7 +173,7 @@
       card: "Семейная консультация",
       title: "Семейная консультация психолога",
       price: "15 000 ₽",
-      image: "img/cover-family.webp",
+      image: "img/cover-family-consult.webp",
       forWhom: "совместная встреча пары или семьи",
       audience: "Встреча для пары или семьи, если разговоры об употреблении близкого или о том, что происходит дома, снова заканчиваются конфликтом.",
       bullets: ["взгляд каждого на общую ситуацию", "что обычно запускает семейный конфликт", "договорённости для дальнейшего общения"],
@@ -185,7 +185,7 @@
       card: "Консультация Василия Шурова",
       title: "Консультация с доктором Шуровым",
       price: "60 000 ₽",
-      image: "img/cover-hall.webp",
+      image: "img/cover-study.webp",
       forWhom: "личный разговор с психиатром-наркологом",
       audience: "Если вам важно мнение именно этого психиатра-нарколога, на встрече можно обсудить своё состояние, употребление или ситуацию близкого человека.",
       bullets: ["ваша история и предыдущие обращения", "что уже пробовали и с каким результатом", "вопросы о лечении или реабилитации"],
@@ -221,7 +221,7 @@
       card: "Психолог · 8 встреч",
       title: "VIP сопровождение психолога, 8 встреч",
       price: "94 990 ₽",
-      image: "img/cover-lamp.webp",
+      image: "img/cover-vip-psy.webp",
       forWhom: "проследить свои реакции в разных ситуациях",
       audience: "Подходит, если одна и та же трудность возвращается в отношениях или на работе и хочется разобраться в ней вместе с психологом.",
       bullets: ["что вас задевает в общении", "чувства, о которых трудно говорить", "как пробовать реагировать иначе"],
@@ -234,7 +234,7 @@
       card: "Психолог · 4 встречи",
       title: "VIP сопровождение психолога, 4 встречи",
       price: "54 990 ₽",
-      image: "img/cover-lamp.webp",
+      image: "img/cover-vip-psy.webp",
       forWhom: "выделить одну повторяющуюся трудность",
       audience: "Подходит, если одна и та же трудность возвращается в отношениях или на работе и хочется разобраться в ней вместе с психологом.",
       bullets: ["что вас задевает в общении", "чувства, о которых трудно говорить", "как пробовать реагировать иначе"],
@@ -247,7 +247,7 @@
       card: "Выезд нарколога на дом",
       title: "Срочный выезд нарколога на дом",
       price: "у куратора",
-      image: "img/cover-sunrise.webp",
+      image: "img/cover-coat.webp",
       forWhom: "оценить, подходит ли помощь на дому",
       audience: "Для тех, кто ищет медицинскую помощь на дому после употребления и хочет уточнить, подходит ли такой формат в их ситуации.",
       bullets: ["заявка на выезд нарколога", "осмотр и оценка состояния", "детокс на дому по показаниям"],
@@ -260,7 +260,7 @@
       card: "Круглосуточный стационар",
       title: "Госпитализация в круглосуточный стационар",
       price: "у куратора",
-      image: "img/cover-hall.webp",
+      image: "img/cover-window.webp",
       forWhom: "госпитализация с помощью куратора",
       audience: "Для тех, кто ищет медицинскую помощь с возможностью остаться под наблюдением в клинике в Москве или Московской области.",
       bullets: ["связь с куратором по заявке", "согласование места и условий приёма", "наблюдение медицинской команды в стационаре"],
@@ -565,13 +565,13 @@
   const AUD_CHIPS = [
     { id: "all", label: "Все" },
     { id: "me", label: "Для себя" },
-    { id: "close", label: "Для близких" },
+    { id: "close", label: "Для близкого" },
   ];
   const VIP_SPECS = [
     { key: "psiholog", ids: ["vip_psiholog_4", "vip_psiholog_8"], title: "Сопровождение психолога",
-      desc: "Серия встреч с психологом под повторяющуюся трудность — в отношениях, на работе, рядом с зависимым близким. Для себя — «Работа с зависимостью», для близких — «Поддержка близких». Между встречами — план и поддержка." },
+      desc: "Встречи с психологом для себя или для близкого, с планом между ними." },
     { key: "terapia", ids: ["vip_terapia_4", "vip_terapia_8"], title: "Сопровождение психиатра",
-      desc: "Серия встреч с психиатром: сон, тревога, настроение. Разбираем изменения состояния по мере того, как они происходят, и когда стоит очный приём." },
+      desc: "Встречи с психиатром о сне, тревоге и настроении. Без диагноза и без назначения лекарств." },
   ];
   const SITUATIONS = [
     { id: "video_zavisimyh", line: "Зависимое поведение" },
@@ -629,7 +629,8 @@
   }
   function routeTo(c) { return `#/p/${encodeURIComponent(c.id)}`; }
   function photo(c, priority = false) {
-    return `<img class="course-photo" src="${esc(c.image)}" width="1400" height="900" alt="" ${priority ? 'fetchpriority="high"' : 'decoding="async"'}>`;
+    const load = priority ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
+    return `<img class="course-photo" src="${esc(c.image)}" width="1600" height="1000" alt="" ${load}>`;
   }
   function pill(text, arrow = 'arrow') {
     return `<span class="cta">${esc(text)}${icon(arrow)}</span>`;
@@ -679,104 +680,87 @@
     </a>`;
   }
   function matchesFilter(c) {
-    if (c.id === 'free_consult' || c.chip === 'acute') return false;
     if (freeOnly && !c.free) return false;
     if (filter === 'all') return true;
     return c.aud === 'all' || c.aud === filter;
   }
-  function courseCard(c) {
-    const kicker = c.id === 'kurs_zavisimyh' ? 'Мини-группа · 4 недели' : c.kind;
-    return `<a class="course-card" href="${routeTo(c)}" data-course="${esc(c.id)}">
-      <div class="course-media">${photo(c)}</div>
-      <div class="course-copy"><span class="item-kicker">${esc(kicker)}</span><h2>${esc(c.card)}</h2>
-        <p class="sentence">${esc(c.forWhom)}</p>
-        <div class="course-foot"><strong>${esc(c.price)}</strong><span class="round-arrow">${icon('arrow')}</span></div></div>
+  function priceLabel(c) {
+    return c.free ? 'Бесплатно' : c.price;
+  }
+  function blurb(c) {
+    if (c.id === 'kurs_zavisimyh') return 'Мини-группа, четыре недели';
+    if (c.chip === 'acute') return 'Москва и область. Стоимость уточнит куратор';
+    return c.forWhom;
+  }
+  function railCard(c, priority) {
+    const href = c.test ? `#/test/${esc(c.test)}` : routeTo(c);
+    return `<a class="rail-card" href="${href}" data-course="${esc(c.id)}">
+      <span class="rail-photo">${photo(c, priority)}</span>
+      <h2>${esc(c.card)}</h2>
+      <p>${esc(blurb(c))}</p>
+      <strong class="rail-price">${esc(priceLabel(c))}</strong>
     </a>`;
   }
-  function rowCard(c, test) {
-    const t = test ? (TESTS[c.test] || {}) : null;
-    const href = test ? `#/test/${esc(c.test)}` : routeTo(c);
-    const lead = c.id === 'konsult_shurov' ? ' is-lead' : '';
-    return `<a class="row-card${lead}" href="${href}" data-course="${esc(c.id)}">
-      <span class="row-copy"><span class="item-kicker">${esc(c.kind)}</span><strong class="row-name">${esc(t ? t.title : c.card)}</strong><small>${esc(c.forWhom)}</small></span>
-      <span class="row-price">${esc(c.price)}</span><span class="round-arrow">${icon('arrow')}</span></a>`;
+  function rail(list, priorityFirst) {
+    const single = list.length === 1 ? ' is-single' : '';
+    return `<div class="rail${single}">${list.map((c, i) => railCard(c, priorityFirst && i === 0)).join('')}</div>`;
   }
   function vipCard(spec, variants) {
     const first = variants[0];
-    return `<div class="vip-card">
-      <span class="item-kicker">сопровождение</span>
+    return `<article class="vip-card">
+      <span class="rail-photo">${photo(first)}</span>
       <h2 class="vip-title">${esc(spec.title)}</h2>
       <p class="vip-desc">${esc(spec.desc)}</p>
       <div class="seg" role="group" aria-label="Количество встреч">${variants.map(v =>
-        `<button type="button" class="seg-btn${v === first ? ' is-on' : ''}" data-p="${esc(v.id)}" data-price="${esc(v.price)}">${v.id.endsWith('_4') ? '4 встречи' : '8 встреч'}</button>`).join('')}</div>
-      <div class="vip-foot"><strong class="vip-price">${esc(first.price)}</strong>
-        <a class="vip-go" href="${routeTo(first)}">Подробнее ${icon('arrow')}</a></div>
-    </div>`;
+        `<button type="button" class="seg-btn${v === first ? ' is-on' : ''}" data-p="${esc(v.id)}" data-price="${esc(v.price)}" data-note="${esc(v.note)}">${v.id.endsWith('_4') ? '4 встречи' : '8 встреч'}</button>`).join('')}</div>
+      <strong class="vip-price">${esc(first.price)}</strong>
+      <a class="vip-go" href="${routeTo(first)}">Подробнее</a>
+    </article>`;
   }
   function gallery() {
-    const items = PRODUCTS.filter(matchesFilter);
     const group = document.getElementById('course-list');
-    group.className = 'groups';
-    const courses = items.filter(c => c.chip === 'video');
-    const consults = items.filter(c => c.chip === 'consult');
-    const tests = items.filter(c => c.test);
+    if (!group) return;
+    const visible = PRODUCTS.filter(c => c.chip !== 'acute' && matchesFilter(c));
+    const courses = visible.filter(c => c.chip === 'video');
+    const consultOrder = ['free_consult', 'konsult_psiholog', 'konsult_psihiatr', 'konsult_psiholog_family', 'konsult_shurov'];
+    const consults = consultOrder.map(id => visible.find(c => c.id === id)).filter(Boolean);
+    const tests = visible.filter(c => c.test);
     const vipSpecs = VIP_SPECS.map(spec => ({ spec, vars: spec.ids.map(id => PRODUCTS.find(p => p.id === id)).filter(matchesFilter) }))
       .filter(x => x.vars.length);
+    const acute = ['detox_moscow', 'hospital_moscow'].map(id => PRODUCTS.find(p => p.id === id)).filter(matchesFilter);
+    const link = document.getElementById('acute-link');
+    if (link) link.hidden = !acute.length;
     const blocks = [];
-    if (courses.length) {
-      blocks.push(`<section class="group"><h2 class="group-title">Курсы и группы</h2>${
-        coursesAll ? `<div class="group-list">${courses.map((c, i) => itemCard(c, i)).join('')}</div>`
-        : `<div class="course-strip">${courses.map(courseCard).join('')}</div>`
-      }${courses.length > 3 ? `<button type="button" class="more-btn" data-more="courses">${coursesAll ? 'Свернуть' : `Показать все ${courses.length}`}</button>` : ''}</section>`);
-    }
-    if (consults.length) {
-      blocks.push(`<section class="group"><h2 class="group-title">Консультации</h2><div class="rows">${consults.map(c => rowCard(c)).join('')}</div></section>`);
-    }
-    if (tests.length) {
-      const expanded = testsAll || freeOnly;
-      const shown = expanded ? tests : tests.slice(0, 3);
-      blocks.push(`<section class="group"><h2 class="group-title">Бесплатные тесты</h2><div class="rows">${shown.map(c => rowCard(c, true)).join('')}</div>${
-        tests.length > 3 ? `<button type="button" class="more-btn" data-more="tests">${expanded ? 'Скрыть' : `Показать все ${tests.length}`}</button>` : ''
-      }</section>`);
-    }
-    if (vipSpecs.length) {
-      blocks.push(`<section class="group"><h2 class="group-title">Сопровождение</h2><div class="vip-grid">${vipSpecs.map(x => vipCard(x.spec, x.vars)).join('')}</div></section>`);
-    }
-    group.innerHTML = blocks.join('') || '<p class="empty-note">По выбранному фильтру ничего не нашлось — попробуйте «Все».</p>';
-    document.getElementById('result-count').textContent = countLabel(items.length);
-  }
-  function acuteBlock() {
-    const items = ['detox_moscow', 'hospital_moscow'].map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
-    return `<section class="group acute-group"><button type="button" class="acute-head" id="acuteToggle" aria-expanded="false">
-        <span class="acute-ico">${icon('info')}</span>
-        <span class="acute-copy"><strong>Срочная помощь в Москве</strong><small>Выезд нарколога на дом · Круглосуточный стационар · стоимость уточнит куратор</small></span>
-        <span class="acute-arrow">${icon('right')}</span></button>
-      <div class="acute-list" id="acuteList" hidden>${items.map(c => `<a class="acute-item" href="${routeTo(c)}"><span class="acute-item-name">${esc(c.card)}</span><span class="acute-item-sub">${esc(c.forWhom)}</span><span class="round-arrow">${icon('arrow')}</span></a>`).join('')}</div>
-    </section>`;
-  }
-  function heroBlock() {
-    return `<a class="guide-card" href="#/p/free_consult">
-      <div class="guide-copy"><span class="item-kicker">бесплатно</span><h2>Поможем выбрать поддержку</h2>
-      <p>Бесплатный разговор с куратором: уточним ситуацию и подберём направление — для вас или для близкого.</p></div>
-      <span class="guide-btn">Написать куратору ${icon('arrow')}</span></a>`;
+    let lead = true;
+    const takeLead = (list) => {
+      const first = lead && list.length > 0;
+      if (first) lead = false;
+      return first;
+    };
+    if (courses.length) blocks.push(`<section class="group"><h2 class="group-title">Курсы и группы</h2>${rail(courses, takeLead(courses))}</section>`);
+    if (consults.length) blocks.push(`<section class="group"><h2 class="group-title">Консультации</h2>${rail(consults, takeLead(consults))}</section>`);
+    if (tests.length) blocks.push(`<section class="group"><h2 class="group-title">Бесплатные тесты</h2>${rail(tests, takeLead(tests))}</section>`);
+    if (vipSpecs.length) blocks.push(`<section class="group"><h2 class="group-title">Сопровождение</h2><div class="vip-grid">${vipSpecs.map(x => vipCard(x.spec, x.vars)).join('')}</div></section>`);
+    if (acute.length) blocks.push(`<section class="group" id="acute"><h2 class="group-title">Срочная помощь в Москве</h2><div class="stack">${acute.map(c => railCard(c, false)).join('')}</div></section>`);
+    group.innerHTML = blocks.join('') || '<div class="empty-state"><p>По этим фильтрам ничего нет.</p><button type="button" data-reset>Сбросить фильтры</button></div>';
+    const count = document.getElementById('result-count');
+    const listed = visible.length + acute.length;
+    if (count) count.textContent = countLabel(listed);
   }
   function catalog() {
     app.innerHTML = `<section class="catalog" aria-labelledby="catalog-title">
+      <p class="wordmark">школа доктора шурова</p>
       <h1 class="page-title" id="catalog-title">Каталог</h1>
-      ${acuteBlock()}${heroBlock()}
-      <div class="catalog-tools"><div class="filters" role="group" aria-label="Для кого">${AUD_CHIPS.map(chip =>
-        `<button type="button" class="chip" data-f="${esc(chip.id)}" aria-pressed="${chip.id === filter}">${esc(chip.label)}</button>`
-      ).join('')}</div><button type="button" class="chip chip-free" data-free aria-pressed="${freeOnly}">Только бесплатное</button><span class="result-count" id="result-count" role="status" aria-live="polite"></span></div>
-      <div id="course-list"></div>
-    </section>${chooseRow()}`;
-    document.getElementById('acuteToggle')?.addEventListener('click', (e) => {
-      const list = document.getElementById('acuteList');
-      const open = list.hidden;
-      list.hidden = !open;
-      e.currentTarget.setAttribute('aria-expanded', String(open));
-      e.currentTarget.querySelector('.acute-arrow')?.classList.toggle('is-open', open);
-      haptic();
-    });
+      <a class="acute-link" id="acute-link" href="#acute" data-jump>Срочная помощь в Москве <span aria-hidden="true">↗</span></a>
+      <div class="catalog-tools">
+        <div class="filters" role="group" aria-label="Для кого">${AUD_CHIPS.map(chip =>
+          `<button type="button" class="chip" data-f="${esc(chip.id)}" aria-pressed="${chip.id === filter}">${esc(chip.label)}</button>`
+        ).join('')}</div>
+        <button type="button" class="free-toggle" data-free aria-pressed="${freeOnly}"><span>Только бесплатное</span><span class="switch" aria-hidden="true"></span></button>
+        <span class="result-count" id="result-count" role="status" aria-live="polite"></span>
+      </div>
+      <div id="course-list" class="groups"></div>
+    </section>`;
     gallery();
   }
   function setFilter(button) {
@@ -1135,6 +1119,22 @@
       return;
     }
     if (target.hasAttribute('data-f') || target.hasAttribute('data-free')) return setFilter(target);
+    if (target.hasAttribute('data-jump')) {
+      event.preventDefault();
+      document.getElementById('acute')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (target.hasAttribute('data-reset')) {
+      filter = 'all';
+      freeOnly = false;
+      app.querySelectorAll('.chip[data-f]').forEach(chip => chip.setAttribute('aria-pressed', String(chip.dataset.f === 'all')));
+      const freeBtn = app.querySelector('[data-free]');
+      if (freeBtn) freeBtn.setAttribute('aria-pressed', 'false');
+      gallery();
+      remember({ filter, freeOnly });
+      haptic();
+      return;
+    }
     if (target.hasAttribute('data-back')) {
       event.preventDefault();
       haptic();
@@ -1195,6 +1195,9 @@
   window.addEventListener('school:telegram-ready', attachTelegram);
   if (prefersDark.addEventListener) prefersDark.addEventListener('change', syncChrome);
   else prefersDark.addListener(syncChrome);
+  const q = new URLSearchParams(location.search);
+  if (AUD_CHIPS.some(c => c.id === q.get('aud'))) filter = q.get('aud');
+  if (q.get('free') === '1') freeOnly = true;
   render();
   attachTelegram();
 })();
