@@ -255,6 +255,8 @@
       audience: "Для тех, кто ищет медицинскую помощь на дому после употребления и хочет уточнить, подходит ли такой формат в их ситуации.",
       bullets: ["заявка на выезд нарколога", "осмотр и оценка состояния", "детокс на дому по показаниям"],
       note: "Врач выезжает по Москве и области, оценивает состояние и решает, возможен ли детокс на дому.",
+      start: "webapp_detox",
+      leadText: "Заявку на выезд принимает куратор Кира в Telegram-боте: она уточнит состояние, адрес и подберёт ближайшее время. Это бесплатно и без обязательств.",
     },
     {
       id: "hospital_moscow", chip: "acute", kind: "Москва и область",
@@ -266,6 +268,8 @@
       audience: "Для тех, кто ищет медицинскую помощь с возможностью остаться под наблюдением в клинике в Москве или Московской области.",
       bullets: ["связь с куратором по заявке", "согласование места и условий приёма", "наблюдение медицинской команды в стационаре"],
       note: "Куратор уточнит условия приёма в круглосуточном стационаре и поможет организовать госпитализацию.",
+      start: "webapp_hospital",
+      leadText: "Заявку на госпитализацию принимает куратор Кира в Telegram-боте: она уточнит состояние, подберёт отделение и сориентирует по условиям. Это бесплатно и без обязательств.",
     },
   ];
 
@@ -478,12 +482,14 @@
   }
   function openHref(c) { return c.url || 'https://t.me/Shurov_ai_bot'; }
   function openLabel(c) {
-    if (!c.url && !c.widget) return 'Написать куратору';
+    if (!c.url && !c.widget) return 'Оставить заявку';
     if (c.free) return 'Открыть';
+    if (!c.widget) return 'Подробнее';
     return 'Оплатить';
   }
   function pay(c, mobile) {
     if (c.widget) return `<a class="pay-action cta" href="#pay" data-payopen>${esc(openLabel(c))}</a>`;
+    if (!c.url) return `<a class="pay-action cta" href="#lead" data-leadopen>${esc(openLabel(c))}</a>`;
     return `<a class="pay-action cta" ${mobile ? '' : 'id="payBtn"'} data-external href="${esc(openHref(c))}" target="_blank" rel="noopener noreferrer">${esc(openLabel(c))} ${icon('external')}</a>`;
   }
   function teamHtml(c) {
@@ -533,6 +539,33 @@
     sheet.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closePay));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePay(); });
   }
+  const leadSheet = document.getElementById('sheet-lead');
+  const leadTitle = document.getElementById('lead-title');
+  const leadText = document.getElementById('lead-text');
+  const leadCta = document.getElementById('lead-cta');
+  function closeLead() {
+    if (!leadSheet) return;
+    leadSheet.classList.remove('on');
+    leadSheet.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('sheet-lock');
+  }
+  function openLead(c) {
+    if (!leadSheet) return;
+    if (leadTitle) leadTitle.textContent = c.card || c.title || 'Заявка';
+    if (leadText) leadText.textContent = c.leadText || 'Заявку примет куратор в Telegram-боте — напишите ей, она подберёт формат и время.';
+    if (leadCta) leadCta.href = 'https://t.me/Shurov_ai_bot?start=' + (c.start || c.id);
+    leadSheet.classList.add('on');
+    leadSheet.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('sheet-lock');
+  }
+  if (leadSheet) {
+    leadSheet.addEventListener('click', (e) => { if (e.target === leadSheet) closeLead(); });
+    leadSheet.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeLead));
+    if (leadCta) leadCta.addEventListener('click', (e) => {
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (tg && tg.openTelegramLink) { e.preventDefault(); tg.openTelegramLink(leadCta.href); }
+    });
+  }
   function detail(c) {
     const backLabel = state().from === '#/pick' ? 'К подбору' : 'К каталогу';
     back.innerHTML = icon('left');
@@ -564,6 +597,10 @@
         openPay(c);
       }));
     }
+    document.querySelectorAll('[data-leadopen]').forEach(a => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      openLead(c);
+    }));
   }
   function navigate(path, replace = false) {
     if (path === currentPath) { window.scrollTo(0, 0); return; }

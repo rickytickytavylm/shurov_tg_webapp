@@ -1172,6 +1172,7 @@ body.sheet-lock { overflow: hidden; }
 }
 .pay-mount { margin-top: 14px; min-height: 220px; }
 .pay-mount iframe { max-width: 100%; border-radius: 12px; }
+.lead-text { margin: 12px 0 18px; color: var(--quiet); font-size: .95rem; line-height: 1.55; max-width: 52ch; }
 
 /* ── неоморфные карточки каталога (по мотивам uiverse Sashank02), адаптировано под палитру школы ── */
 .group-list .item {

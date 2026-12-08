@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Literata:wght@600;700&family=Onest:wght@400;500;600;700&family=Play:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=16">
   <script>
     // The catalog can open directly from disk. Only Telegram needs its network bridge.
     (function () {
@@ -32,7 +32,7 @@
       document.head.appendChild(sdk);
     })();
   </script>
-  <script defer src="app.js?v=13"></script>
+  <script defer src="app.js?v=14"></script>
 </head>
 <body>
   <a class="skip" href="#app">К содержанию</a>
@@ -51,6 +51,14 @@
       <button class="sheet-x" type="button" data-close>закрыть</button>
       <h2 id="pay-title">Оплата</h2>
       <div class="pay-mount" id="gc-mount"></div>
+    </div>
+  </div>
+  <div class="sheet" id="sheet-lead" aria-hidden="true">
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="lead-title">
+      <button class="sheet-x" type="button" data-close>закрыть</button>
+      <h2 id="lead-title">Заявка</h2>
+      <p class="lead-text" id="lead-text"></p>
+      <a class="pay-action cta" id="lead-cta" href="https://t.me/Shurov_ai_bot">Перейти в чат с Кирой</a>
     </div>
   </div>
 </body>
