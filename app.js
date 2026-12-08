@@ -174,54 +174,6 @@
       url: "https://tvoi-shag.online/vip_terapia_4session?utm_source=ai_bot",
     },
     {
-      id: "vip_zavisim_8", widget: "1693283", wid: "5f933b9509350b94bacf5c4f46cbbee7eb7cf173", chip: "vip", aud: "me", kind: "VIP · 8 встреч",
-      card: "Работа с зависимостью · 8 встреч",
-      title: "VIP сопровождение при зависимом поведении, 8 встреч",
-      price: "94 990 ₽",
-      image: "img/cover-forest.webp",
-      forWhom: "разбирать ситуации, когда возвращается тяга",
-      audience: "Если вы пробуете жить без употребления, на встречах можно регулярно разбирать со специалистом ситуации, в которых труднее всего придерживаться своего решения.",
-      bullets: ["распорядок дня в период восстановления", "что помогает в моменты тяги", "план действий, если употребление возобновится"],
-      note: "Восемь онлайн-встреч дают больше времени разобрать ситуации, возникшие между сессиями.",
-      url: "https://tvoi-shag.online/vip_zavisim?utm_source=ai_bot",
-    },
-    {
-      id: "vip_zavisim_4", widget: "1693224", wid: "81524b790c79347921ffc324b631a5b55b95a351", chip: "vip", aud: "me", kind: "VIP · 4 встречи",
-      card: "Работа с зависимостью · 4 встречи",
-      title: "VIP сопровождение при зависимом поведении, 4 встречи",
-      price: "54 990 ₽",
-      image: "img/cover-forest.webp",
-      forWhom: "наметить шаги на трудный день",
-      audience: "Если вы пробуете жить без употребления, на встречах можно регулярно разбирать со специалистом ситуации, в которых труднее всего придерживаться своего решения.",
-      bullets: ["распорядок дня в период восстановления", "что помогает в моменты тяги", "план действий, если употребление возобновится"],
-      note: "Четыре онлайн-встречи для первых шагов.",
-      url: "https://tvoi-shag.online/vip_zavisim_4session?utm_source=ai_bot",
-    },
-    {
-      id: "vip_sozavisim_8", widget: "1693290", wid: "be5bb709dca3f5563a747375ffe8a5203eb9ad6d", chip: "vip", aud: "close", kind: "VIP · 8 встреч",
-      card: "Поддержка близких · 8 встреч",
-      title: "VIP сопровождение для близких, 8 встреч",
-      price: "94 990 ₽",
-      image: "img/cover-room.webp",
-      forWhom: "обсуждать границы в разных семейных ситуациях",
-      audience: "Если вы отменяете свои планы, выручаете близкого с зависимостью деньгами или соглашаетесь из чувства вины, на встречах можно разобрать эти ситуации.",
-      bullets: ["границы помощи близкому", "разговор о деньгах и просьбах", "чувство вины после отказа"],
-      note: "Восемь онлайн-встреч дают время обсудить, как проходят следующие разговоры с близким.",
-      url: "https://tvoi-shag.online/vip_sozavisim?utm_source=ai_bot",
-    },
-    {
-      id: "vip_sozavisim_4", widget: "1693286", wid: "400ce5599fbfca139f9bdf3c72a9c54e8e1e8c97", chip: "vip", aud: "close", kind: "VIP · 4 встречи",
-      card: "Поддержка близких · 4 встречи",
-      title: "VIP сопровождение для близких, 4 встречи",
-      price: "54 990 ₽",
-      image: "img/cover-room.webp",
-      forWhom: "подготовиться к одному трудному разговору",
-      audience: "Если вы отменяете свои планы, выручаете близкого с зависимостью деньгами или соглашаетесь из чувства вины, на встречах можно разобрать эти ситуации.",
-      bullets: ["границы помощи близкому", "разговор о деньгах и просьбах", "чувство вины после отказа"],
-      note: "Четыре онлайн-встречи для разбора конкретной ситуации.",
-      url: "https://tvoi-shag.online/vip_sozavisim_4session?utm_source=ai_bot",
-    },
-    {
       id: "vip_psiholog_8", widget: "1693307", wid: "d228fc35b5232fa9dbeae44fcc85f6ff748960d6", chip: "vip", aud: "all", kind: "VIP · 8 встреч",
       card: "Психолог · 8 встреч",
       title: "VIP сопровождение психолога, 8 встреч",
@@ -231,6 +183,7 @@
       audience: "Подходит, если одна и та же трудность возвращается в отношениях или на работе и хочется разобраться в ней вместе с психологом.",
       bullets: ["что вас задевает в общении", "чувства, о которых трудно говорить", "как пробовать реагировать иначе"],
       note: "Восемь онлайн-встреч дают больше времени попробовать новые реакции и обсудить, что получилось.",
+      dirs: "Для себя — «Работа с зависимостью», для близких — «Поддержка близких».",
       url: "https://tvoi-shag.online/vip_psiholog?utm_source=ai_bot",
     },
     {
@@ -243,6 +196,7 @@
       audience: "Подходит, если одна и та же трудность возвращается в отношениях или на работе и хочется разобраться в ней вместе с психологом.",
       bullets: ["что вас задевает в общении", "чувства, о которых трудно говорить", "как пробовать реагировать иначе"],
       note: "Четыре онлайн-встречи для одного запроса.",
+      dirs: "Для себя — «Работа с зависимостью», для близких — «Поддержка близких».",
       url: "https://tvoi-shag.online/vip_psiholog_4session?utm_source=ai_bot",
     },
     {
@@ -375,8 +329,6 @@
     konsult_psihiatr: ["shurov", "nizova"],
     konsult_shurov: ["shurov"],
     vip_terapia_8: ["shurov", "nizova"], vip_terapia_4: ["shurov", "nizova"],
-    vip_zavisim_8: ["shurov", "nizova", "degtyareva"], vip_zavisim_4: ["shurov", "nizova", "degtyareva"],
-    vip_sozavisim_8: ["degtyareva", "pikuleva", "golovanova"], vip_sozavisim_4: ["degtyareva", "pikuleva", "golovanova"],
     vip_psiholog_8: ["pikuleva", "golovanova", "blinova"], vip_psiholog_4: ["pikuleva", "golovanova", "blinova"],
     detox_moscow: ["shurov", "nizova"], hospital_moscow: ["shurov", "nizova"],
     free_consult: ["shurov"],
@@ -740,6 +692,7 @@
           <h1 class="ps-title">${esc(c.title)}</h1>
           <p class="ps-description">${esc(c.audience)}</p>
           <p class="ps-facts">${esc(c.note)}</p>
+          ${c.dirs ? `<p class="ps-facts">${esc(c.dirs)}</p>` : ''}
           <div class="desktop-buy ps-desktop-buy">${price}${pay(c, false)}</div>
         </header>
         <section class="ps-section"><h2>Что входит</h2><ul class="ps-list">${c.bullets.map(point =>
