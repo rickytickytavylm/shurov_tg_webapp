@@ -1322,7 +1322,7 @@ body[data-view="courses"] .group-list .item.tone-ink { background: #FFFFFF; }
 .acute-item-sub { color: var(--quiet); font-size: 12.5px; }
 
 /* Каталог: редакционная лента без карточных подложек */
-.catalog { padding-top: var(--safe-top); }
+.catalog { padding-top: calc(20px + var(--safe-top)); }
 .wordmark {
   margin: 0;
   font-family: "Play", Arial, sans-serif;
