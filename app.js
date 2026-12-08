@@ -562,19 +562,17 @@
     free_consult: ["shurov"],
   };
 
-  const CHIPS = [
+  const AUD_CHIPS = [
     { id: "all", label: "Все" },
     { id: "me", label: "Для себя" },
     { id: "close", label: "Для близких" },
-    { id: "free", label: "Бесплатно" },
   ];
-  const GROUP_TITLE = {
-    free: "Бесплатно",
-    video: "Видеокурсы",
-    consult: "Консультации",
-    vip: "VIP",
-    acute: "Срочная помощь",
-  };
+  const VIP_SPECS = [
+    { key: "psiholog", ids: ["vip_psiholog_4", "vip_psiholog_8"], title: "Сопровождение психолога",
+      desc: "Серия встреч с психологом под повторяющуюся трудность — в отношениях, на работе, рядом с зависимым близким. Для себя — «Работа с зависимостью», для близких — «Поддержка близких». Между встречами — план и поддержка." },
+    { key: "terapia", ids: ["vip_terapia_4", "vip_terapia_8"], title: "Сопровождение психиатра",
+      desc: "Серия встреч с психиатром: сон, тревога, настроение. Разбираем изменения состояния по мере того, как они происходят, и когда стоит очный приём." },
+  ];
   const SITUATIONS = [
     { id: "video_zavisimyh", line: "Зависимое поведение" },
     { id: "video_sozavisimyh", line: "Рядом зависимый близкий" },
@@ -608,6 +606,9 @@
     layout: '<rect x="3.7" y="3.7" width="6.8" height="6.8" rx="1.5"/><rect x="13.5" y="3.7" width="6.8" height="6.8" rx="1.5"/><rect x="3.7" y="13.5" width="6.8" height="6.8" rx="1.5"/><rect x="13.5" y="13.5" width="6.8" height="6.8" rx="1.5"/>'
   };
   let filter = 'all';
+  let freeOnly = false;
+  let coursesAll = false;
+  let testsAll = false;
   let currentPath = '#/';
   let lastLocation = '';
   let tg = null;
@@ -678,65 +679,125 @@
     </a>`;
   }
   function matchesFilter(c) {
+    if (c.id === 'free_consult' || c.chip === 'acute') return false;
+    if (freeOnly && !c.free) return false;
     if (filter === 'all') return true;
-    if (filter === 'free') return !!c.free;
     return c.aud === 'all' || c.aud === filter;
   }
-  function stripCard(c) {
-    return `<a class="strip-card" href="${routeTo(c)}" data-course="${esc(c.id)}">
-      <div class="strip-photo">${photo(c)}</div>
-      <div class="strip-copy"><span class="item-kicker">${esc(c.kind)}</span><h2>${esc(c.card)}</h2>
-        <div class="strip-foot"><strong>${esc(c.price)}</strong><span class="round-arrow">${icon('arrow')}</span></div>
-      </div>
+  function courseCard(c) {
+    const kicker = c.id === 'kurs_zavisimyh' ? 'Мини-группа · 4 недели' : c.kind;
+    return `<a class="course-card" href="${routeTo(c)}" data-course="${esc(c.id)}">
+      <div class="course-media">${photo(c)}</div>
+      <div class="course-copy"><span class="item-kicker">${esc(kicker)}</span><h2>${esc(c.card)}</h2>
+        <p class="sentence">${esc(c.forWhom)}</p>
+        <div class="course-foot"><strong>${esc(c.price)}</strong><span class="round-arrow">${icon('arrow')}</span></div></div>
     </a>`;
+  }
+  function rowCard(c, test) {
+    const t = test ? (TESTS[c.test] || {}) : null;
+    const href = test ? `#/test/${esc(c.test)}` : routeTo(c);
+    const lead = c.id === 'konsult_shurov' ? ' is-lead' : '';
+    return `<a class="row-card${lead}" href="${href}" data-course="${esc(c.id)}">
+      <span class="row-copy"><span class="item-kicker">${esc(c.kind)}</span><strong class="row-name">${esc(t ? t.title : c.card)}</strong><small>${esc(c.forWhom)}</small></span>
+      <span class="row-price">${esc(c.price)}</span><span class="round-arrow">${icon('arrow')}</span></a>`;
+  }
+  function vipCard(spec, variants) {
+    const first = variants[0];
+    return `<div class="vip-card">
+      <span class="item-kicker">сопровождение</span>
+      <h2 class="vip-title">${esc(spec.title)}</h2>
+      <p class="vip-desc">${esc(spec.desc)}</p>
+      <div class="seg" role="group" aria-label="Количество встреч">${variants.map(v =>
+        `<button type="button" class="seg-btn${v === first ? ' is-on' : ''}" data-p="${esc(v.id)}" data-price="${esc(v.price)}">${v.id.endsWith('_4') ? '4 встречи' : '8 встреч'}</button>`).join('')}</div>
+      <div class="vip-foot"><strong class="vip-price">${esc(first.price)}</strong>
+        <a class="vip-go" href="${routeTo(first)}">Подробнее ${icon('arrow')}</a></div>
+    </div>`;
   }
   function gallery() {
     const items = PRODUCTS.filter(matchesFilter);
     const group = document.getElementById('course-list');
     group.className = 'groups';
+    const courses = items.filter(c => c.chip === 'video');
+    const consults = items.filter(c => c.chip === 'consult');
     const tests = items.filter(c => c.test);
-    const vipPsih = items.filter(c => c.id.startsWith('vip_psiholog')).sort((a, b) => a.id.localeCompare(b.id));
-    const vipTer = items.filter(c => c.id.startsWith('vip_terapia')).sort((a, b) => a.id.localeCompare(b.id));
-    const rest = items.filter(c => !c.test && !c.id.startsWith('vip_'));
+    const vipSpecs = VIP_SPECS.map(spec => ({ spec, vars: spec.ids.map(id => PRODUCTS.find(p => p.id === id)).filter(matchesFilter) }))
+      .filter(x => x.vars.length);
     const blocks = [];
-    ['free', 'video', 'consult', 'acute'].forEach(id => {
-      const list = rest.filter(c => c.chip === id);
-      if (!list.length) return;
-      if (id === 'free' && tests.length) {
-        blocks.push(`<section class="group"><h2 class="group-title">${esc(GROUP_TITLE.free)}</h2><div class="group-list">${list.map((c, i) => itemCard(c, i)).join('')}</div></section>`);
-        blocks.push(`<section class="group"><h2 class="group-title">Тесты</h2><div class="strip">${tests.map(stripCard).join('')}</div></section>`);
-        return;
-      }
-      blocks.push(`<section class="group"><h2 class="group-title">${esc(GROUP_TITLE[id])}</h2><div class="group-list">${list.map((c, i) => itemCard(c, i)).join('')}</div></section>`);
-    });
-    if (tests.length && !rest.some(c => c.chip === 'free')) {
-      blocks.unshift(`<section class="group"><h2 class="group-title">Тесты</h2><div class="strip">${tests.map(stripCard).join('')}</div></section>`);
+    if (courses.length) {
+      blocks.push(`<section class="group"><h2 class="group-title">Курсы и группы</h2>${
+        coursesAll ? `<div class="group-list">${courses.map((c, i) => itemCard(c, i)).join('')}</div>`
+        : `<div class="course-strip">${courses.map(courseCard).join('')}</div>`
+      }${courses.length > 3 ? `<button type="button" class="more-btn" data-more="courses">${coursesAll ? 'Свернуть' : `Показать все ${courses.length}`}</button>` : ''}</section>`);
     }
-    if (vipTer.length) blocks.push(`<section class="group"><h2 class="group-title">VIP программа с психиатром</h2><div class="strip">${vipTer.map(stripCard).join('')}</div></section>`);
-    if (vipPsih.length) blocks.push(`<section class="group"><h2 class="group-title">VIP программа с психологом</h2><div class="strip">${vipPsih.map(stripCard).join('')}</div></section>`);
-    group.innerHTML = blocks.join('');
+    if (consults.length) {
+      blocks.push(`<section class="group"><h2 class="group-title">Консультации</h2><div class="rows">${consults.map(c => rowCard(c)).join('')}</div></section>`);
+    }
+    if (tests.length) {
+      const expanded = testsAll || freeOnly;
+      const shown = expanded ? tests : tests.slice(0, 3);
+      blocks.push(`<section class="group"><h2 class="group-title">Бесплатные тесты</h2><div class="rows">${shown.map(c => rowCard(c, true)).join('')}</div>${
+        tests.length > 3 ? `<button type="button" class="more-btn" data-more="tests">${expanded ? 'Скрыть' : `Показать все ${tests.length}`}</button>` : ''
+      }</section>`);
+    }
+    if (vipSpecs.length) {
+      blocks.push(`<section class="group"><h2 class="group-title">Сопровождение</h2><div class="vip-grid">${vipSpecs.map(x => vipCard(x.spec, x.vars)).join('')}</div></section>`);
+    }
+    group.innerHTML = blocks.join('') || '<p class="empty-note">По выбранному фильтру ничего не нашлось — попробуйте «Все».</p>';
     document.getElementById('result-count').textContent = countLabel(items.length);
+  }
+  function acuteBlock() {
+    const items = ['detox_moscow', 'hospital_moscow'].map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+    return `<section class="group acute-group"><button type="button" class="acute-head" id="acuteToggle" aria-expanded="false">
+        <span class="acute-ico">${icon('info')}</span>
+        <span class="acute-copy"><strong>Срочная помощь в Москве</strong><small>Выезд нарколога на дом · Круглосуточный стационар · стоимость уточнит куратор</small></span>
+        <span class="acute-arrow">${icon('right')}</span></button>
+      <div class="acute-list" id="acuteList" hidden>${items.map(c => `<a class="acute-item" href="${routeTo(c)}"><span class="acute-item-name">${esc(c.card)}</span><span class="acute-item-sub">${esc(c.forWhom)}</span><span class="round-arrow">${icon('arrow')}</span></a>`).join('')}</div>
+    </section>`;
+  }
+  function heroBlock() {
+    return `<a class="guide-card" href="#/p/free_consult">
+      <div class="guide-copy"><span class="item-kicker">бесплатно</span><h2>Поможем выбрать поддержку</h2>
+      <p>Бесплатный разговор с куратором: уточним ситуацию и подберём направление — для вас или для близкого.</p></div>
+      <span class="guide-btn">Написать куратору ${icon('arrow')}</span></a>`;
   }
   function catalog() {
     app.innerHTML = `<section class="catalog" aria-labelledby="catalog-title">
       <h1 class="page-title" id="catalog-title">Каталог</h1>
-      <div class="catalog-tools"><div class="filters" role="group" aria-label="Раздел каталога">${CHIPS.map(chip =>
-        `<button type="button" class="chip" data-f="${esc(chip.id)}" aria-pressed="${chip.id === filter}" aria-controls="course-list">${esc(chip.label)}</button>`
-      ).join('')}</div><span class="result-count" id="result-count" role="status" aria-live="polite"></span></div>
+      ${acuteBlock()}${heroBlock()}
+      <div class="catalog-tools"><div class="filters" role="group" aria-label="Для кого">${AUD_CHIPS.map(chip =>
+        `<button type="button" class="chip" data-f="${esc(chip.id)}" aria-pressed="${chip.id === filter}">${esc(chip.label)}</button>`
+      ).join('')}</div><button type="button" class="chip chip-free" data-free aria-pressed="${freeOnly}">Только бесплатное</button><span class="result-count" id="result-count" role="status" aria-live="polite"></span></div>
       <div id="course-list"></div>
     </section>${chooseRow()}`;
+    document.getElementById('acuteToggle')?.addEventListener('click', (e) => {
+      const list = document.getElementById('acuteList');
+      const open = list.hidden;
+      list.hidden = !open;
+      e.currentTarget.setAttribute('aria-expanded', String(open));
+      e.currentTarget.querySelector('.acute-arrow')?.classList.toggle('is-open', open);
+      haptic();
+    });
     gallery();
   }
   function setFilter(button) {
+    if (button.hasAttribute('data-free')) {
+      freeOnly = !freeOnly;
+      button.setAttribute('aria-pressed', String(freeOnly));
+      if (freeOnly) testsAll = true;
+      gallery();
+      remember({ filter, freeOnly });
+      haptic();
+      return;
+    }
     if (filter === button.dataset.f) return;
     filter = button.dataset.f;
-    app.querySelectorAll('.chip').forEach(chip => chip.setAttribute('aria-pressed', String(chip === button)));
+    app.querySelectorAll('.chip[data-f]').forEach(chip => chip.setAttribute('aria-pressed', String(chip === button)));
     gallery();
     const bar = button.parentElement;
     if (bar.scrollWidth > bar.clientWidth) {
       bar.scrollLeft += button.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - button.offsetWidth) / 2;
     }
-    remember({ filter });
+    remember({ filter, freeOnly });
     haptic();
   }
   function pick() {
@@ -975,7 +1036,7 @@
   }
   function navigate(path, replace = false) {
     if (path === currentPath) { window.scrollTo(0, 0); return; }
-    remember({ y: window.scrollY, filter });
+    remember({ y: window.scrollY, filter, freeOnly });
     try {
       if (replace) history.replaceState({ school: {} }, '', path);
       else history.pushState({ school: { from: currentPath } }, '', path);
@@ -1036,7 +1097,10 @@
     }
     const section = sections.find(item => item.path === hash) || sections[0];
     currentPath = c ? routeTo(c) : section.path;
-    if (currentPath === '#/' && CHIPS.some(chip => chip.id === state().filter)) filter = state().filter;
+    if (currentPath === '#/') {
+      if (AUD_CHIPS.some(chip => chip.id === state().filter)) filter = state().filter;
+      if (state().freeOnly !== undefined) freeOnly = !!state().freeOnly;
+    }
     buyBar.innerHTML = '';
     back.hidden = !c;
     document.body.dataset.view = c ? 'detail' : section.name;
@@ -1070,7 +1134,7 @@
       app.focus();
       return;
     }
-    if (target.hasAttribute('data-f')) return setFilter(target);
+    if (target.hasAttribute('data-f') || target.hasAttribute('data-free')) return setFilter(target);
     if (target.hasAttribute('data-back')) {
       event.preventDefault();
       haptic();
@@ -1091,6 +1155,26 @@
     event.preventDefault();
     haptic();
     navigate(href);
+  });
+  app.addEventListener('click', event => {
+    const seg = event.target.closest('.seg-btn');
+    if (seg) {
+      const card = seg.closest('.vip-card');
+      card?.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('is-on', b === seg));
+      const price = card?.querySelector('.vip-price');
+      const go = card?.querySelector('.vip-go');
+      if (price) price.textContent = seg.dataset.price;
+      if (go) go.setAttribute('href', '#/p/' + encodeURIComponent(seg.dataset.p));
+      haptic();
+      return;
+    }
+    const more = event.target.closest('[data-more]');
+    if (more) {
+      if (more.dataset.more === 'courses') coursesAll = !coursesAll;
+      else testsAll = !testsAll;
+      gallery();
+      haptic();
+    }
   });
   app.addEventListener('keydown', event => {
     if (!event.target.matches('.chip') || !['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
