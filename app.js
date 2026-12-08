@@ -3,7 +3,7 @@
   'use strict';
   const PRODUCTS = [
     {
-      id: "free_consult", chip: "free", kind: "Знакомство",
+      id: "free_consult", chip: "free", aud: "all", kind: "Знакомство",
       card: "Бесплатный разговор с куратором",
       title: "Бесплатная консультация",
       price: "бесплатно", free: true,
@@ -15,7 +15,7 @@
       url: "https://bkshurov.ru/?utm_source=ai_bot",
     },
     {
-      id: "test_trevoga", chip: "free", kind: "Тест",
+      id: "test_trevoga", chip: "free", aud: "me", kind: "Тест", test: "gad7",
       card: "Тест на уровень тревоги",
       title: "Тест по тревоге",
       price: "бесплатно", free: true,
@@ -27,7 +27,7 @@
       url: "https://school.shurovhelp.ru/panic_test?utm_source=ai_bot",
     },
     {
-      id: "test_sdvg", chip: "free", kind: "Тест",
+      id: "test_sdvg", chip: "free", aud: "me", kind: "Тест", test: "asrs6",
       card: "Тест на признаки СДВГ",
       title: "Тест по СДВГ",
       price: "бесплатно", free: true,
@@ -39,7 +39,7 @@
       url: "https://tvoi-shag.online/sdvgtest?utm_source=ai_bot",
     },
     {
-      id: "video_zavisimyh", widget: "1693202", wid: "35eb58dbbe15ef91bd407f5879e832aea8499c16", chip: "video", kind: "Видеокурс",
+      id: "video_zavisimyh", widget: "1693202", wid: "35eb58dbbe15ef91bd407f5879e832aea8499c16", chip: "video", aud: "me", kind: "Видеокурс",
       card: "«Новый старт»",
       title: "Новый старт: видеокурс поддержки при зависимом поведении",
       price: "9 990 ₽",
@@ -52,7 +52,7 @@
     },
     {
       id: "video_sozavisimyh", widget: "1693204", wid: "cfd4f609c2666f7ab70b4f03dfd6a5e6d94ca16a",
-      chip: "video", kind: "Видеокурс",
+      chip: "video", aud: "close", kind: "Видеокурс",
       card: "«Я выбираю спасти себя»",
       title: "«Я выбираю спасти себя»: видеокурс по созависимости",
       price: "9 900 ₽",
@@ -65,7 +65,7 @@
     },
     {
       id: "video_trevoga", widget: "1693206", wid: "010693beca8b24f8e29d00aaebd24b4e7e6ca60c",
-      chip: "video", kind: "Видеокурс",
+      chip: "video", aud: "me", kind: "Видеокурс",
       card: "Тревога и панические атаки",
       title: "Система выхода из тревоги, панических атак и депрессии",
       price: "9 900 ₽",
@@ -78,7 +78,7 @@
     },
     {
       id: "video_sdvg", widget: "1693207", wid: "0e9ebbb11fb687ffe396fef0813cf1e03ce5a641",
-      chip: "video", kind: "Видеокурс",
+      chip: "video", aud: "me", kind: "Видеокурс",
       card: "СДВГ у взрослых",
       title: "«Как перестать жить в хаосе и начать управлять своей жизнью»",
       price: "9 900 ₽",
@@ -90,7 +90,7 @@
       url: "https://tvoi-shag.online/sdvgkurs?utm_source=ai_bot",
     },
         {
-      id: "kurs_zavisimyh", widget: "1693188", wid: "116ba540d17cd309668c286181b06ba0a8b5df61", chip: "video", kind: "Программа",
+      id: "kurs_zavisimyh", widget: "1693188", wid: "116ba540d17cd309668c286181b06ba0a8b5df61", chip: "video", aud: "me", kind: "Программа",
       card: "Внутренний мир и эмоции",
       title: "Курс для зависимых",
       price: "39 990 ₽",
@@ -102,7 +102,7 @@
       url: "https://shurovhelp.com/?utm_source=ai_bot",
     },
     {
-      id: "konsult_psiholog", widget: "1693212", wid: "5480a0f3bb4665ba4dc5148b12836e3819f67240", chip: "consult", kind: "Консультация",
+      id: "konsult_psiholog", widget: "1693212", wid: "5480a0f3bb4665ba4dc5148b12836e3819f67240", chip: "consult", aud: "all", kind: "Консультация",
       card: "Консультация психолога",
       title: "Консультация психолога",
       price: "6 000 ₽",
@@ -114,7 +114,7 @@
       url: "https://tvoi-shag.online/konsult_psiholog?utm_source=ai_bot",
     },
     {
-      id: "konsult_psihiatr", widget: "1693218", wid: "454b7eba2b243f7678eb84f746d369c6aeb42058", chip: "consult", kind: "Консультация",
+      id: "konsult_psihiatr", widget: "1693218", wid: "454b7eba2b243f7678eb84f746d369c6aeb42058", chip: "consult", aud: "me", kind: "Консультация",
       card: "Консультация психиатра",
       title: "Консультация психиатра",
       price: "8 400 ₽",
@@ -126,7 +126,7 @@
       url: "https://tvoi-shag.online/konsult_psihiatr?utm_source=ai_bot",
     },
     {
-      id: "konsult_psiholog_family", widget: "1693311", wid: "45588344c7d5f02d50b11f4710aaa2a55f31769f", chip: "consult", kind: "Консультация",
+      id: "konsult_psiholog_family", widget: "1693311", wid: "45588344c7d5f02d50b11f4710aaa2a55f31769f", chip: "consult", aud: "all", kind: "Консультация",
       card: "Семейная консультация",
       title: "Семейная консультация психолога",
       price: "15 000 ₽",
@@ -138,7 +138,7 @@
       url: "https://tvoi-shag.online/konsult_psiholog_family?utm_source=ai_bot",
     },
     {
-      id: "konsult_shurov", chip: "consult", kind: "Консультация",
+      id: "konsult_shurov", chip: "consult", aud: "all", kind: "Консультация",
       card: "Консультация Василия Шурова",
       title: "Консультация с доктором Шуровым",
       price: "60 000 ₽",
@@ -150,7 +150,7 @@
       url: "https://tvoi-shag.online/konsult_shurov?utm_source=ai_bot",
     },
     {
-      id: "vip_terapia_8", widget: "1693295", wid: "99f366a4c9d4cc7ebddb6ee226ff577c62d551c7", chip: "vip", kind: "VIP · 8 встреч",
+      id: "vip_terapia_8", widget: "1693295", wid: "99f366a4c9d4cc7ebddb6ee226ff577c62d551c7", chip: "vip", aud: "me", kind: "VIP · 8 встреч",
       card: "Психиатр · 8 встреч",
       title: "VIP сопровождение психиатра, 8 встреч",
       price: "94 990 ₽",
@@ -162,7 +162,7 @@
       url: "https://tvoi-shag.online/vip_terapia?utm_source=ai_bot",
     },
     {
-      id: "vip_terapia_4", widget: "1693291", wid: "f3d888d22990e275e442b183c1b87a1544d029ce", chip: "vip", kind: "VIP · 4 встречи",
+      id: "vip_terapia_4", widget: "1693291", wid: "f3d888d22990e275e442b183c1b87a1544d029ce", chip: "vip", aud: "me", kind: "VIP · 4 встречи",
       card: "Психиатр · 4 встречи",
       title: "VIP сопровождение психиатра, 4 встречи",
       price: "54 990 ₽",
@@ -174,7 +174,7 @@
       url: "https://tvoi-shag.online/vip_terapia_4session?utm_source=ai_bot",
     },
     {
-      id: "vip_zavisim_8", widget: "1693283", wid: "5f933b9509350b94bacf5c4f46cbbee7eb7cf173", chip: "vip", kind: "VIP · 8 встреч",
+      id: "vip_zavisim_8", widget: "1693283", wid: "5f933b9509350b94bacf5c4f46cbbee7eb7cf173", chip: "vip", aud: "me", kind: "VIP · 8 встреч",
       card: "Работа с зависимостью · 8 встреч",
       title: "VIP сопровождение при зависимом поведении, 8 встреч",
       price: "94 990 ₽",
@@ -186,7 +186,7 @@
       url: "https://tvoi-shag.online/vip_zavisim?utm_source=ai_bot",
     },
     {
-      id: "vip_zavisim_4", widget: "1693224", wid: "81524b790c79347921ffc324b631a5b55b95a351", chip: "vip", kind: "VIP · 4 встречи",
+      id: "vip_zavisim_4", widget: "1693224", wid: "81524b790c79347921ffc324b631a5b55b95a351", chip: "vip", aud: "me", kind: "VIP · 4 встречи",
       card: "Работа с зависимостью · 4 встречи",
       title: "VIP сопровождение при зависимом поведении, 4 встречи",
       price: "54 990 ₽",
@@ -198,7 +198,7 @@
       url: "https://tvoi-shag.online/vip_zavisim_4session?utm_source=ai_bot",
     },
     {
-      id: "vip_sozavisim_8", widget: "1693290", wid: "be5bb709dca3f5563a747375ffe8a5203eb9ad6d", chip: "vip", kind: "VIP · 8 встреч",
+      id: "vip_sozavisim_8", widget: "1693290", wid: "be5bb709dca3f5563a747375ffe8a5203eb9ad6d", chip: "vip", aud: "close", kind: "VIP · 8 встреч",
       card: "Поддержка близких · 8 встреч",
       title: "VIP сопровождение для близких, 8 встреч",
       price: "94 990 ₽",
@@ -210,7 +210,7 @@
       url: "https://tvoi-shag.online/vip_sozavisim?utm_source=ai_bot",
     },
     {
-      id: "vip_sozavisim_4", widget: "1693286", wid: "400ce5599fbfca139f9bdf3c72a9c54e8e1e8c97", chip: "vip", kind: "VIP · 4 встречи",
+      id: "vip_sozavisim_4", widget: "1693286", wid: "400ce5599fbfca139f9bdf3c72a9c54e8e1e8c97", chip: "vip", aud: "close", kind: "VIP · 4 встречи",
       card: "Поддержка близких · 4 встречи",
       title: "VIP сопровождение для близких, 4 встречи",
       price: "54 990 ₽",
@@ -222,7 +222,7 @@
       url: "https://tvoi-shag.online/vip_sozavisim_4session?utm_source=ai_bot",
     },
     {
-      id: "vip_psiholog_8", widget: "1693307", wid: "d228fc35b5232fa9dbeae44fcc85f6ff748960d6", chip: "vip", kind: "VIP · 8 встреч",
+      id: "vip_psiholog_8", widget: "1693307", wid: "d228fc35b5232fa9dbeae44fcc85f6ff748960d6", chip: "vip", aud: "all", kind: "VIP · 8 встреч",
       card: "Психолог · 8 встреч",
       title: "VIP сопровождение психолога, 8 встреч",
       price: "94 990 ₽",
@@ -234,7 +234,7 @@
       url: "https://tvoi-shag.online/vip_psiholog?utm_source=ai_bot",
     },
     {
-      id: "vip_psiholog_4", widget: "1693302", wid: "aafb3291208fe68947c9aef49dc12e8be8e83dde", chip: "vip", kind: "VIP · 4 встречи",
+      id: "vip_psiholog_4", widget: "1693302", wid: "aafb3291208fe68947c9aef49dc12e8be8e83dde", chip: "vip", aud: "all", kind: "VIP · 4 встречи",
       card: "Психолог · 4 встречи",
       title: "VIP сопровождение психолога, 4 встречи",
       price: "54 990 ₽",
@@ -246,7 +246,7 @@
       url: "https://tvoi-shag.online/vip_psiholog_4session?utm_source=ai_bot",
     },
     {
-      id: "detox_moscow", chip: "acute", kind: "Москва и область",
+      id: "detox_moscow", chip: "acute", aud: "all", kind: "Москва и область",
       card: "Выезд нарколога на дом",
       title: "Срочный выезд нарколога на дом",
       price: "у куратора",
@@ -259,7 +259,7 @@
       leadText: "Заявку на выезд принимает куратор Кира в Telegram-боте: она уточнит состояние, адрес и подберёт ближайшее время. Это бесплатно и без обязательств.",
     },
     {
-      id: "hospital_moscow", chip: "acute", kind: "Москва и область",
+      id: "hospital_moscow", chip: "acute", aud: "all", kind: "Москва и область",
       card: "Круглосуточный стационар",
       title: "Госпитализация в круглосуточный стационар",
       price: "у куратора",
@@ -273,6 +273,89 @@
     },
   ];
 
+  const TESTS = {
+    gad7: {
+      title: "Тест по тревоге",
+      intro: "Семь вопросов о том, как вы чувствовали себя в последние две недели. Результат поможет решить, стоит ли обсудить тревогу со специалистом.",
+      instruction: "Как часто вас за последние 14 дней беспокоили следующие проблемы?",
+      questions: [
+        "Вы нервничали, тревожились или испытывали сильный стресс",
+        "Вы были неспособны успокоиться или контролировать свое волнение",
+        "Вы слишком сильно волновались по различным поводам",
+        "Вам было трудно расслабиться",
+        "Вы были настолько суетливы, что вам было тяжело усидеть на месте",
+        "Вы легко злились или раздражались",
+        "Вы испытывали страх, словно должно произойти нечто ужасное"
+      ],
+      options: [
+        { value: 0, label: "Ни разу" },
+        { value: 1, label: "Несколько дней" },
+        { value: 2, label: "Более недели" },
+        { value: 3, label: "Почти каждый день" }
+      ],
+      disclaimer: "Опросник не ставит диагноз и не заменяет консультацию специалиста. Он не исключает другие тревожные состояния, панические атаки или другие причины плохого самочувствия.",
+      attribution: "GAD-7 · Robert L. Spitzer, Janet B. W. Williams, Kurt Kroenke и коллеги"
+    },
+    asrs6: {
+      title: "Тест по СДВГ",
+      intro: "Шесть вопросов о внимании, организации дел и активности. Для взрослых от 18 лет. Тест помогает понять, стоит ли подробнее обсудить эти трудности со специалистом.",
+      instruction: "Отметьте ответ, который лучше всего описывает ваше самочувствие и поведение за последние 6 месяцев.",
+      questions: [
+        "Как часто вам бывает трудно закончить работу после того как самое трудное уже сделано?",
+        "Как часто вам бывает трудно навести порядок перед выполнением работы, требующей организованности?",
+        "Как часто у вас возникают трудности с запоминанием времени встреч или своих обязанностей?",
+        "Как часто вы избегаете или откладываете начало работы, требующей больших умственных усилий?",
+        "Как часто вы беспокойно перебираете руками или ногами, когда приходится долго сидеть на одном месте?",
+        "Как часто вы испытываете чрезмерную активность и непреодолимое желание что-то сделать, как если бы у вас внутри был мотор?"
+      ],
+      options: [
+        { value: 0, label: "Никогда" },
+        { value: 1, label: "Редко" },
+        { value: 2, label: "Иногда" },
+        { value: 3, label: "Часто" },
+        { value: 4, label: "Очень часто" }
+      ],
+      disclaimer: "ASRS — скрининг, а не диагноз. Положительный результат не подтверждает СДВГ, а отрицательный не исключает его. Диагноз устанавливает специалист после подробной оценки.",
+      attribution: "ASRS v1.1 · © New York University and President and Fellows of Harvard College"
+    }
+  };
+  const TEST_PRODUCT = {
+    course_anxiety: "video_trevoga",
+    psychiatrist: "konsult_psihiatr",
+    psychologist: "konsult_psiholog",
+    curator: "free_consult"
+  };
+  function gad7Result(score) {
+    if (score < 5) return { display: `GAD-7: ${score} из 21. Это результат опросника, не вероятность диагноза.`,
+      title: "В ответах мало признаков тревоги",
+      body: "По общей сумме ответов признаков тревоги немного. Но даже одна трудность может быть важной для вас. Если вам тяжело, обратиться за поддержкой можно при любом результате.",
+      primary: { label: "Завершить", to: null }, secondary: { label: "Обсудить со специалистом", to: "free_consult" } };
+    if (score < 10) return { display: `GAD-7: ${score} из 21. Это результат опросника, не вероятность диагноза.`,
+      title: "Тревога даёт о себе знать",
+      body: "В ответах есть проявления тревоги. Обратите внимание, мешают ли они отдыхать, заниматься делами или общаться. Если мешают или сохраняются, можно обсудить это с психологом.",
+      primary: { label: "Посмотреть курс о тревоге", to: "video_trevoga" }, secondary: { label: "Консультация психолога", to: "konsult_psiholog" } };
+    if (score < 15) return { display: `GAD-7: ${score} из 21. Это результат опросника, не вероятность диагноза.`,
+      title: "Тревогу стоит обсудить со специалистом",
+      body: "По опроснику есть основания для профессиональной оценки тревоги. Специалист поможет разобраться, что с вами происходит и какая поддержка подойдёт. Сам результат не устанавливает диагноз.",
+      primary: { label: "Записаться к психиатру", to: "konsult_psihiatr" }, secondary: { label: "Помощь с выбором специалиста", to: "free_consult" } };
+    return { display: `GAD-7: ${score} из 21. Это результат опросника, не вероятность диагноза.`,
+      title: "Сейчас стоит обратиться за поддержкой",
+      body: "В ответах много проявлений тревоги. Рекомендуем запланировать консультацию психиатра в ближайшее время. На встрече можно обсудить ваше состояние и возможную помощь. Этот балл сам по себе не означает необходимость госпитализации.",
+      primary: { label: "Записаться к психиатру", to: "konsult_psihiatr" }, secondary: { label: "Помощь с выбором специалиста", to: "free_consult" } };
+  }
+  function asrs6Result(answers) {
+    const th = [2, 2, 2, 3, 3, 3];
+    const score = answers.reduce((n, v, i) => n + Number(v >= th[i]), 0);
+    const display = `Ответов в отмеченных категориях: ${score} из 6. Это не степень СДВГ.`;
+    if (score < 4) return { display,
+      title: "Порог скрининга не достигнут",
+      body: "В ваших ответах недостаточно совпадений для положительного результата этого скрининга. Но тест не исключает СДВГ. Если рассеянность, забывчивость или трудности с делами мешают вам жить, их всё равно стоит обсудить со специалистом.",
+      primary: { label: "Завершить", to: null }, secondary: { label: "Обсудить трудности с психиатром", to: "konsult_psihiatr" } };
+    return { display,
+      title: "Стоит подробнее разобраться с вниманием",
+      body: "Часть ваших ответов соответствует признакам, которые встречаются при СДВГ. Похожие трудности бывают и по другим причинам. Психиатр, работающий со СДВГ у взрослых, поможет разобраться в их истории и влиянии на жизнь.",
+      primary: { label: "Записаться к психиатру", to: "konsult_psihiatr" }, secondary: { label: "Помощь с выбором специалиста", to: "free_consult" } };
+  }
   const SPECIALISTS = {
     shurov: { name: "Василий Шуров", role: "психиатр-нарколог · психотерапевт", note: "основатель школы, ведёт курс «Новый старт»" },
     nizova: { name: "Татьяна Низова", role: "врач-психиатр · психотерапевт · нарколог", note: "автор и ведущая курса по СДВГ" },
@@ -301,11 +384,9 @@
 
   const CHIPS = [
     { id: "all", label: "Все" },
+    { id: "me", label: "Для себя" },
+    { id: "close", label: "Для близких" },
     { id: "free", label: "Бесплатно" },
-    { id: "video", label: "Видео" },
-    { id: "consult", label: "Приём" },
-    { id: "vip", label: "VIP" },
-    { id: "acute", label: "Срочно" },
   ];
   const GROUP_TITLE = {
     free: "Бесплатно",
@@ -416,16 +497,19 @@
         <p class="sentence">${esc(c.forWhom)}</p><strong>${esc(c.price)}</strong></div>
     </a>`;
   }
+  function matchesFilter(c) {
+    if (filter === 'all') return true;
+    if (filter === 'free') return !!c.free;
+    return c.aud === 'all' || c.aud === filter;
+  }
   function gallery() {
-    const items = filter === 'all' ? PRODUCTS : PRODUCTS.filter(c => c.chip === filter);
-    const chips = filter === 'all' ? ['free', 'video', 'consult', 'vip', 'acute'] : [filter];
+    const items = PRODUCTS.filter(matchesFilter);
     const group = document.getElementById('course-list');
     group.className = 'groups';
-    group.innerHTML = chips.map(id => {
+    group.innerHTML = ['free', 'video', 'consult', 'vip', 'acute'].map(id => {
       const list = items.filter(c => c.chip === id);
       if (!list.length) return '';
-      const title = filter === 'all' ? `<h2 class="group-title">${esc(GROUP_TITLE[id])}</h2>` : '';
-      return `<section class="group">${title}<div class="group-list">${list.map((c, i) => itemCard(c, i)).join('')}</div></section>`;
+      return `<section class="group"><h2 class="group-title">${esc(GROUP_TITLE[id])}</h2><div class="group-list">${list.map((c, i) => itemCard(c, i)).join('')}</div></section>`;
     }).join('');
     document.getElementById('result-count').textContent = countLabel(items.length);
   }
@@ -467,6 +551,78 @@
       <div class="pick-grid">${cards}</div>
     </section>`;
   }
+  let testAnswers = {};
+  let currentTestId = '';
+  function testResultFor(testId, answers) {
+    const vals = testAnswersOrder(testId).map(i => answers[i]);
+    if (vals.some(v => v === undefined || v === null)) return null;
+    if (testId === 'gad7') return gad7Result(vals.reduce((a, b) => a + b, 0));
+    return asrs6Result(vals);
+  }
+  function testAnswersOrder(testId) {
+    return TESTS[testId].questions.map((_, i) => i);
+  }
+  function testPage(testId) {
+    const t = TESTS[testId];
+    if (!t) { navigate('#/', true); return; }
+    const answered = testAnswersOrder(testId).filter(i => testAnswers[i] !== undefined && testAnswers[i] !== null);
+    const result = testResultFor(testId, testAnswers);
+    if (!result) {
+      app.innerHTML = `<section class="subpage test-page">
+        <p class="eyebrow">тест</p>
+        <h1 class="page-title">${esc(t.title)}</h1>
+        <p class="page-lead">${esc(t.intro)}</p>
+        <p class="test-instruction">${esc(t.instruction)}</p>
+        <form id="test-form" novalidate>
+          ${t.questions.map((q, qi) => `<fieldset class="test-q">
+            <legend><span class="test-q-num">${qi + 1}</span> ${esc(q)}</legend>
+            <div class="test-opts">${t.options.map(o => `<button type="button" class="test-opt" data-q="${qi}" data-v="${o.value}" aria-pressed="${testAnswers[qi] === o.value}">${esc(o.label)}</button>`).join('')}</div>
+          </fieldset>`).join('')}
+          <div class="test-actions">
+            <span class="result-count" id="test-count">${answered.length} из ${t.questions.length}</span>
+            <button class="pay-action cta" type="submit" ${answered.length < t.questions.length ? 'disabled' : ''}>Показать результат</button>
+          </div>
+        </form>
+        <p class="test-note">Тест не ставит диагноз. Если прямо сейчас есть угроза жизни — звоните <a href="tel:112">112</a>.</p>
+      </section>`;
+      const form = document.getElementById('test-form');
+      form.addEventListener('click', (e) => {
+        const btn = e.target.closest('.test-opt');
+        if (!btn) return;
+        const qi = Number(btn.dataset.q), v = Number(btn.dataset.v);
+        testAnswers[qi] = testAnswers[qi] === v ? null : v;
+        form.querySelectorAll(`.test-opt[data-q="${qi}"]`).forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.v) === testAnswers[qi])));
+        const n = testAnswersOrder(testId).filter(i => testAnswers[i] !== undefined && testAnswers[i] !== null).length;
+        const cnt = document.getElementById('test-count');
+        if (cnt) cnt.textContent = `${n} из ${TESTS[testId].questions.length}`;
+        const submit = form.querySelector('button[type="submit"]');
+        if (submit) submit.disabled = n < TESTS[testId].questions.length;
+        haptic();
+      });
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const r = testResultFor(testId, testAnswers);
+        if (r) { haptic(); lastLocation = ''; render(); }
+      });
+      return;
+    }
+    const act = (a) => {
+      if (!a || !a.to) return '';
+      const c = PRODUCTS.find(p => p.id === a.to);
+      if (!c) return '';
+      return `<a class="${a === result.primary ? 'pay-action cta' : 'test-alt'}" href="${routeTo(c)}">${esc(a.label)}</a>`;
+    };
+    app.innerHTML = `<section class="subpage test-page">
+      <p class="eyebrow">результат</p>
+      <h1 class="page-title">${esc(result.title)}</h1>
+      <p class="test-display">${esc(result.display)}</p>
+      <p class="page-lead">${esc(result.body)}</p>
+      <div class="test-actions-col">${act(result.primary)}${act(result.secondary)}</div>
+      ${result.primary && !result.primary.to ? '<p class="test-done">Спасибо, что прошли тест.</p>' : ''}
+      <p class="test-note">${esc(t.disclaimer)}</p>
+      <p class="test-attr">${esc(t.attribution)}</p>
+    </section>`;
+  }
   function school() {
     app.innerHTML = `<article class="subpage school-page">
       <p class="eyebrow">о нас</p>
@@ -482,12 +638,14 @@
   }
   function openHref(c) { return c.url || 'https://t.me/Shurov_ai_bot'; }
   function openLabel(c) {
+    if (c.test) return 'Пройти тест';
     if (!c.url && !c.widget) return 'Оставить заявку';
     if (c.free) return 'Открыть';
     if (!c.widget) return 'Подробнее';
     return 'Оплатить';
   }
   function pay(c, mobile) {
+    if (c.test) return `<a class="pay-action cta" href="#/test/${esc(c.test)}">${esc(openLabel(c))}</a>`;
     if (c.widget) return `<a class="pay-action cta" href="#pay" data-payopen>${esc(openLabel(c))}</a>`;
     if (!c.url) return `<a class="pay-action cta" href="#lead" data-leadopen>${esc(openLabel(c))}</a>`;
     return `<a class="pay-action cta" ${mobile ? '' : 'id="payBtn"'} data-external href="${esc(openHref(c))}" target="_blank" rel="noopener noreferrer">${esc(openLabel(c))} ${icon('external')}</a>`;
@@ -655,8 +813,10 @@
     const first = !lastLocation;
     lastLocation = location.href;
     const hash = location.hash;
+    const testId = /^#\/test\/([\w-]+)/.exec(hash)?.[1];
     const id = /^#\/p\/([\w-]+)/.exec(hash)?.[1];
     const c = PRODUCTS.find(item => item.id === id);
+    if (testId && testId !== currentTestId) { testAnswers = {}; currentTestId = testId; }
     if (hash.startsWith('#/p/') && !c) {
       try { history.replaceState(history.state, '', '#/'); } catch { /* Show the catalog anyway. */ }
       lastLocation = location.href;
@@ -670,6 +830,7 @@
     document.getElementById('bar-title').textContent = c ? c.card : section.label;
     document.title = `${c?.card || section.label} · школа доктора Шурова`;
     if (c) detail(c);
+    else if (testId && TESTS[testId]) { document.body.dataset.view = 'detail'; back.hidden = false; testPage(testId); }
     else if (section.name === 'pick') pick();
     else if (section.name === 'school') school();
     else catalog();
