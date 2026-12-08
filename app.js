@@ -36,7 +36,50 @@
       audience: "Анкета для взрослых, которые часто откладывают начало дел, теряют нить задачи или забывают о договорённостях и хотят оценить эти трудности.",
       bullets: ["вопросы об отвлечениях и забывчивости", "ситуации, связанные с началом дел", "подсказки после заполнения анкеты"],
       note: "Около пяти минут на ответы, затем результат самооценки с подсказкой о дальнейших шагах.",
-      url: "https://tvoi-shag.online/sdvgtest?utm_source=ai_bot",
+    },
+    {
+      id: "test_stress", chip: "free", aud: "me", kind: "Тест", test: "stress",
+      card: "Тест «Нагрузка и самочувствие»",
+      title: "Тест по стрессу",
+      price: "бесплатно", free: true,
+      image: "img/cover-desk.webp",
+      forWhom: "когда усталость и раздражение стали нормой",
+      audience: "Десять вопросов о повторяющихся трудностях за последние две недели: сон, концентрация, эмоции, нагрузка. Анкета для самонаблюдения, не диагноз.",
+      bullets: ["десять коротких вопросов", "частота трудностей, а не балл болезни", "подсказка, с чего начать"],
+      note: "Около трёх минут. Покажет, какие трудности повторяются чаще всего.",
+    },
+    {
+      id: "test_eating", chip: "free", aud: "me", kind: "Тест", test: "eating",
+      card: "Тест «Еда и тело»",
+      title: "Тест по отношениям с едой",
+      price: "бесплатно", free: true,
+      image: "img/cover-room.webp",
+      forWhom: "когда вес и еда занимают слишком много мыслей",
+      audience: "Восемь вопросов о напряжении в отношениях с едой и телом за последние четыре недели. Можно пропустить любой вопрос. Анкета не определяет наличие РПП.",
+      bullets: ["вопросы о еде, весе и теле", "можно пропускать вопросы", "мягкая рекомендация следующего шага"],
+      note: "Около трёх минут. Если есть «тревожные» ответы — подскажет, к кому обратиться.",
+    },
+    {
+      id: "test_relations", chip: "free", aud: "close", kind: "Тест", test: "relationships",
+      card: "Тест «Как вы в отношениях»",
+      title: "Тест про близкие отношения",
+      price: "бесплатно", free: true,
+      image: "img/cover-family.webp",
+      forWhom: "когда в отношениях с близким тяжело",
+      audience: "Десять вопросов о границах, контроле и усталости рядом с близким человеком. Отвечайте о себе — тест не ставит диагноз ни вам, ни партнеру.",
+      bullets: ["вопросы о границах и контроле", "о том, что забирает ваши силы", "варианты поддержки после результата"],
+      note: "Около трёх минут. Покажет темы, которые стоит обсудить со специалистом.",
+    },
+    {
+      id: "test_alcohol", chip: "free", aud: "me", kind: "Тест", test: "alcohol",
+      card: "Тест «Алкоголь и самочувствие»",
+      title: "Тест про алкоголь",
+      price: "бесплатно", free: true,
+      image: "img/cover-lake.webp",
+      forWhom: "когда алкоголь стал способом справляться",
+      audience: "Десять вопросов о роли алкоголя за последние 12 месяцев. Анкета не определяет зависимость и её стадию, но поможет заметить, что стоит обсудить с врачом.",
+      bullets: ["вопросы о контроле и самочувствии", "важное предупреждение про отмену", "подсказка по следующему шагу"],
+      note: "Около трёх минут. При некоторых ответах сразу подскажет, когда нужна медицинская оценка.",
     },
     {
       id: "video_zavisimyh", widget: "1693202", wid: "35eb58dbbe15ef91bd407f5879e832aea8499c16", chip: "video", aud: "me", kind: "Видеокурс",
@@ -271,6 +314,111 @@
       ],
       disclaimer: "ASRS — скрининг, а не диагноз. Положительный результат не подтверждает СДВГ, а отрицательный не исключает его. Диагноз устанавливает специалист после подробной оценки.",
       attribution: "ASRS v1.1 · © New York University and President and Fellows of Harvard College"
+    },
+    stress: {
+      title: "Тест «Нагрузка и самочувствие»",
+      intro: "Десять вопросов помогут заметить, какие трудности сейчас повторяются. Это анкета для самонаблюдения; она не определяет медицинский уровень стресса.",
+      instruction: "Как часто за последние две недели с вами происходило следующее?",
+      allowPartial: false,
+      questions: [
+        "Вы чувствовали подавленность или грусть.",
+        "Вам было трудно заснуть, вы просыпались ночью или раньше, чем хотели.",
+        "Вы чувствовали раздражение или злость.",
+        "Вас беспокоили головная боль или напряжение в мышцах.",
+        "Вам казалось, что дел и обязательств больше, чем вы можете выполнить.",
+        "Вам было трудно сосредоточиться на своих делах.",
+        "Вам было трудно приступать к привычным повседневным задачам.",
+        "Вы избегали общения, потому что на него не хватало сил.",
+        "Вам было трудно справляться с сильными эмоциями.",
+        "Вам было трудно справляться с проблемами и напряжёнными ситуациями."
+      ],
+      options: [
+        { value: 0, label: "Никогда" },
+        { value: 1, label: "Иногда" },
+        { value: 2, label: "Часто" },
+        { value: 3, label: "Почти всегда" }
+      ],
+      display: "Вы отметили {endorsed} из 10 трудностей. Часто или почти всегда: {frequent}.",
+      disclaimer: "Это авторская анкета для самонаблюдения, а не диагностическая шкала. По её результату нельзя установить заболевание или исключить его.",
+      attribution: "Анкета самонаблюдения школы Шурова"
+    },
+    eating: {
+      title: "Тест «Отношения с едой и телом»",
+      intro: "Восемь вопросов о том, что может вызывать напряжение в отношениях с едой и телом. Можно пропустить любой вопрос. Анкета не определяет наличие или тяжесть РПП.",
+      instruction: "Как часто за последние четыре недели с вами происходило следующее?",
+      allowPartial: true,
+      questions: [
+        "Мысли о весе или форме тела вызывали у вас тревогу.",
+        "После еды вы испытывали вину или стыд.",
+        "Вы ограничивали питание ради изменения веса, даже когда чувствовали голод.",
+        "Вы намеренно пропускали приёмы пищи, чтобы повлиять на вес или «компенсировать» съеденное.",
+        "Желание изменить вес мешало учитывать своё самочувствие и потребности организма.",
+        "После еды вы вызывали рвоту, принимали слабительные не по назначению врача или изнуряли себя нагрузками, чтобы «компенсировать» съеденное.",
+        "Мысли о еде или весе занимали так много времени, что мешали другим делам.",
+        "Комментарии о вашем теле или весе вызывали сильные переживания."
+      ],
+      options: [
+        { value: 0, label: "Никогда" },
+        { value: 1, label: "Иногда" },
+        { value: 2, label: "Часто" },
+        { value: 3, label: "Почти всегда" },
+        { value: null, label: "Пропустить" }
+      ],
+      display: "Вы отметили {endorsed} из {answered} отвеченных пунктов. Этот счётчик не оценивает риск РПП.",
+      disclaimer: "Анкета не ставит диагноз и не определяет риск РПП. Отдельные проявления требуют внимания даже при небольшом числе отмеченных пунктов.",
+      attribution: "Анкета самонаблюдения школы Шурова"
+    },
+    relationships: {
+      title: "Тест «Как вы чувствуете себя в отношениях»",
+      intro: "Десять вопросов о ваших потребностях, границах и переживаниях рядом с близким человеком. Отвечайте о себе, не пытайтесь поставить диагноз близкому.",
+      instruction: "Вспомните последние четыре недели. Происходило ли с вами следующее?",
+      allowPartial: true,
+      questions: [
+        "Вы тратили много сил на проверки или попытки контролировать действия близкого.",
+        "Вам было трудно сказать «нет», даже когда просьба нарушала ваши границы.",
+        "Ваши собственные интересы и планы отходили на второй план из-за отношений.",
+        "Вы соглашались на что-то из чувства вины или страха потерять отношения.",
+        "Вы регулярно отказывались от отдыха или важных для вас дел ради близкого.",
+        "Страх потерять отношения заставлял вас терпеть то, что причиняло вам боль.",
+        "Вы избегали обсуждать важные проблемы, опасаясь реакции близкого.",
+        "Тревога о близком мешала заниматься своей жизнью.",
+        "Вы чувствовали ответственность за настроение или поступки другого взрослого человека.",
+        "Вы чувствовали, что в отношениях вам не хватает поддержки."
+      ],
+      options: [
+        { value: 0, label: "Нет" },
+        { value: 1, label: "Да" },
+        { value: null, label: "Не уверен(а) / пропустить" }
+      ],
+      display: "Вы отметили {endorsed} из {answered} отвеченных пунктов. Это темы для размышления, не диагноз.",
+      disclaimer: "Это анкета для самонаблюдения, а не диагноз вам, вашему близкому или вашим отношениям. Ответы помогают выбрать темы для разговора со специалистом.",
+      attribution: "Анкета самонаблюдения школы Шурова"
+    },
+    alcohol: {
+      title: "Тест «Алкоголь и ваше самочувствие»",
+      intro: "Десять вопросов о роли алкоголя в вашей жизни. Они помогут заметить ситуации, которые стоит обсудить со специалистом. Анкета не определяет наличие или стадию зависимости.",
+      instruction: "Вспомните последние 12 месяцев. Происходило ли с вами следующее?",
+      allowPartial: true,
+      questions: [
+        "Алкоголь становился вашим основным способом расслабиться или справиться с переживаниями.",
+        "Желание выпить было настолько сильным, что вам было трудно переключиться на другие дела.",
+        "Вы выпивали больше или дольше, чем планировали.",
+        "Вы пытались сократить употребление или отказаться от него, но это не получалось.",
+        "Чтобы получить привычный эффект, вам требовалось больше алкоголя, чем раньше.",
+        "После сокращения или прекращения употребления появлялись дрожь, потливость, сердцебиение, тошнота, сильная тревога или бессонница.",
+        "Вы скрывали употребление или преуменьшали его количество.",
+        "После употребления вы испытывали вину или сожаление.",
+        "Вы продолжали пить, хотя замечали ухудшение сна, настроения или здоровья.",
+        "Употребление мешало работе, отношениям или повседневным обязанностям."
+      ],
+      options: [
+        { value: 0, label: "Нет" },
+        { value: 1, label: "Да" },
+        { value: null, label: "Не уверен(а) / пропустить" }
+      ],
+      display: "Вы отметили {endorsed} из {answered} отвеченных пунктов. Число не определяет наличие или стадию зависимости.",
+      disclaimer: "Это авторская анкета, не диагностический тест на зависимость. Она не определяет стадию, допустимую дозу алкоголя или необходимое место лечения.",
+      attribution: "Анкета самонаблюдения школы Шурова"
     }
   };
   const TEST_PRODUCT = {
@@ -309,6 +457,86 @@
       title: "Стоит подробнее разобраться с вниманием",
       body: "Часть ваших ответов соответствует признакам, которые встречаются при СДВГ. Похожие трудности бывают и по другим причинам. Психиатр, работающий со СДВГ у взрослых, поможет разобраться в их истории и влиянии на жизнь.",
       primary: { label: "Записаться к психиатру", to: "konsult_psihiatr" }, secondary: { label: "Помощь с выбором специалиста", to: "free_consult" } };
+  }
+  function reflectResult(testId, vals) {
+    const t = TESTS[testId];
+    const answered = vals.filter(v => v !== null && v !== undefined).length;
+    const endorsed = vals.filter(v => v !== null && v !== undefined && v > 0).length;
+    const frequent = t.options.some(o => o.value === 3) ? vals.filter(v => v !== null && v !== undefined && v >= 2).length : 0;
+    const display = t.display.replace(/\{(endorsed|answered|frequent|score)\}/g, (_, k) => ({ endorsed, answered, frequent, score: endorsed }[k]));
+    const done = { label: "Завершить", to: null };
+    const view = { label: "Посмотреть свои ответы", to: null };
+    const psych = { label: "Консультация психолога", to: "konsult_psiholog" };
+    const curator = { label: "Помощь куратора", to: "free_consult" };
+    let key;
+    if (testId === 'stress') {
+      key = endorsed === 0 ? 'stress_none' : frequent === 0 ? 'stress_occasional' : 'stress_repeated';
+    } else if (testId === 'eating') {
+      const important = [2, 3, 5];
+      key = important.some(i => vals[i] > 0) ? 'eating_assessment'
+        : important.some(i => vals[i] === null || vals[i] === undefined) ? 'eating_partial'
+        : endorsed > 0 ? 'eating_concern'
+        : vals.some(v => v === null || v === undefined) ? 'eating_partial' : 'eating_none';
+    } else if (testId === 'relationships') {
+      key = endorsed > 0 ? 'relationships_concern'
+        : vals.some(v => v === null || v === undefined) ? 'relationships_partial' : 'relationships_none';
+    } else if (testId === 'alcohol') {
+      const medical = [1, 2, 3, 4, 8, 9];
+      key = vals[5] === 1 ? 'alcohol_withdrawal'
+        : medical.some(i => vals[i] === 1) ? 'alcohol_assessment'
+        : vals[5] === null || vals[5] === undefined ? 'alcohol_partial'
+        : endorsed > 0 ? 'alcohol_reflection'
+        : vals.some(v => v === null || v === undefined) ? 'alcohol_partial' : 'alcohol_none';
+    }
+    const R = {
+      stress_none: { title: "Перечисленные трудности вы не отметили",
+        body: "За последние две недели вы не замечали описанных трудностей. Анкета охватывает не всё: если что-то другое вас беспокоит, вы можете обратиться за поддержкой.",
+        primary: done, secondary: null },
+      stress_occasional: { title: "Некоторые трудности возникают время от времени",
+        body: "Посмотрите, какие ситуации вы отметили. Можно начать с небольшой посильной перемены: сделать паузу в делах, попросить о помощи или выделить время на отдых. Если трудности сохраняются или мешают жить, обсудите их со специалистом.",
+        primary: view, secondary: psych },
+      stress_repeated: { title: "Есть трудности, которые часто повторяются",
+        body: "Ниже перечислено, что вы отмечали часто или почти всегда. Если это мешает спать, работать или общаться, можно обсудить ситуацию с психологом. При стойких проблемах со сном или настроением подойдёт и консультация психиатра.",
+        primary: psych, secondary: curator },
+      eating_none: { title: "Перечисленные трудности вы не отметили",
+        body: "В этой анкете вы не отметили трудностей с едой и образом тела. Она не охватывает все проявления РПП. Если вас беспокоит питание или самочувствие, обратиться за помощью можно независимо от результата.",
+        primary: done, secondary: null },
+      eating_concern: { title: "Есть переживания, заслуживающие внимания",
+        body: "Вы отметили переживания, связанные с едой или телом. Это не означает, что у вас РПП. Если они повторяются или мешают жить, можно обсудить их с психологом или узнать у куратора, к кому обратиться.",
+        primary: view, secondary: curator },
+      eating_assessment: { title: "Эти ответы стоит обсудить со специалистом",
+        body: "Вы отметили ограничения питания или способы «компенсировать» еду. Такие ситуации заслуживают внимания независимо от веса и количества других ответов. Обратитесь к специалисту по РПП; при рвоте или слабительных также важно оценить физическое здоровье у врача. Куратор поможет понять, есть ли такой специалист в школе.",
+        primary: curator, secondary: null },
+      eating_partial: { title: "Итог по части ответов",
+        body: "Некоторые вопросы пропущены, поэтому по анкете нельзя сделать общий вывод. Вы можете посмотреть заполненные ответы или обсудить то, что вас беспокоит, со специалистом.",
+        primary: view, secondary: curator },
+      relationships_none: { title: "Эти ситуации вам сейчас не знакомы",
+        body: "В ответах вы не отметили перечисленных трудностей. Если есть другая ситуация, которая вас беспокоит, её тоже можно обсудить с психологом.",
+        primary: done, secondary: null },
+      relationships_concern: { title: "В отношениях есть то, что вас утомляет",
+        body: "Ниже — ситуации, которые вы отметили. Можно выбрать одну и подумать, какая поддержка нужна именно вам. Если хотите подробнее разобраться с границами и своими потребностями, подойдёт индивидуальная встреча с психологом.",
+        primary: psych, secondary: { label: "Курс «Я выбираю спасти себя»", to: "video_sozavisimyh" } },
+      relationships_partial: { title: "Вы ответили на часть вопросов",
+        body: "Можно вернуться к оставшимся пунктам или остановиться здесь. По неполной анкете нельзя судить об отношениях в целом.",
+        primary: view, secondary: null },
+      alcohol_none: { title: "Перечисленные трудности вы не отметили",
+        body: "По этой анкете вы не отметили описанных ситуаций. Это не оценка безопасного количества алкоголя и не гарантия отсутствия вреда. Если употребление вас беспокоит, можно обсудить его со специалистом.",
+        primary: done, secondary: null },
+      alcohol_reflection: { title: "Есть ситуации, к которым стоит присмотреться",
+        body: "Посмотрите, какие ситуации вы отметили и что в них вас беспокоит. Можно обсудить это с психологом или узнать у куратора, к кому обратиться. Эти ответы сами по себе не подтверждают зависимость.",
+        primary: curator, secondary: view },
+      alcohol_assessment: { title: "Употребление стоит обсудить с врачом",
+        body: "Вы отметили ситуации, связанные с контролем употребления, самочувствием или повседневной жизнью. Психиатр-нарколог поможет оценить их и выбрать помощь. Курс можно рассматривать как дополнительную поддержку, когда понятен медицинский план. Помощь куратора поможет найти подходящего специалиста.",
+        primary: curator, secondary: { label: "Консультация психиатра", to: "konsult_psihiatr" } },
+      alcohol_withdrawal: { title: "Важно обсудить самочувствие с врачом",
+        body: "Вы отметили симптомы, возникавшие после сокращения или прекращения употребления. Они могут быть связаны с отменой алкоголя. Если это происходит сейчас, обратитесь за медицинской помощью сегодня. При таких симптомах самостоятельная резкая отмена может быть опасной; план прекращения употребления нужно обсудить с врачом.",
+        primary: { label: "Позвонить 112", to: "tel:112" }, secondary: curator },
+      alcohol_partial: { title: "Итог по части ответов",
+        body: "По заполненным ответам нельзя сделать общий вывод. Если после сокращения алкоголя появляются дрожь, потливость, сердцебиение или выраженное плохое самочувствие, нужна медицинская оценка.",
+        primary: view, secondary: curator }
+    };
+    const r = R[key];
+    return r ? { display, ...r } : null;
   }
   const SPECIALISTS = {
     shurov: { name: "Василий Шуров", role: "психиатр-нарколог · психотерапевт", note: "основатель школы, ведёт курс «Новый старт»" },
@@ -454,15 +682,39 @@
     if (filter === 'free') return !!c.free;
     return c.aud === 'all' || c.aud === filter;
   }
+  function stripCard(c) {
+    return `<a class="strip-card" href="${routeTo(c)}" data-course="${esc(c.id)}">
+      <div class="strip-photo">${photo(c)}</div>
+      <div class="strip-copy"><span class="item-kicker">${esc(c.kind)}</span><h2>${esc(c.card)}</h2>
+        <div class="strip-foot"><strong>${esc(c.price)}</strong><span class="round-arrow">${icon('arrow')}</span></div>
+      </div>
+    </a>`;
+  }
   function gallery() {
     const items = PRODUCTS.filter(matchesFilter);
     const group = document.getElementById('course-list');
     group.className = 'groups';
-    group.innerHTML = ['free', 'video', 'consult', 'vip', 'acute'].map(id => {
-      const list = items.filter(c => c.chip === id);
-      if (!list.length) return '';
-      return `<section class="group"><h2 class="group-title">${esc(GROUP_TITLE[id])}</h2><div class="group-list">${list.map((c, i) => itemCard(c, i)).join('')}</div></section>`;
-    }).join('');
+    const tests = items.filter(c => c.test);
+    const vipPsih = items.filter(c => c.id.startsWith('vip_psiholog')).sort((a, b) => a.id.localeCompare(b.id));
+    const vipTer = items.filter(c => c.id.startsWith('vip_terapia')).sort((a, b) => a.id.localeCompare(b.id));
+    const rest = items.filter(c => !c.test && !c.id.startsWith('vip_'));
+    const blocks = [];
+    ['free', 'video', 'consult', 'acute'].forEach(id => {
+      const list = rest.filter(c => c.chip === id);
+      if (!list.length) return;
+      if (id === 'free' && tests.length) {
+        blocks.push(`<section class="group"><h2 class="group-title">${esc(GROUP_TITLE.free)}</h2><div class="group-list">${list.map((c, i) => itemCard(c, i)).join('')}</div></section>`);
+        blocks.push(`<section class="group"><h2 class="group-title">Тесты</h2><div class="strip">${tests.map(stripCard).join('')}</div></section>`);
+        return;
+      }
+      blocks.push(`<section class="group"><h2 class="group-title">${esc(GROUP_TITLE[id])}</h2><div class="group-list">${list.map((c, i) => itemCard(c, i)).join('')}</div></section>`);
+    });
+    if (tests.length && !rest.some(c => c.chip === 'free')) {
+      blocks.unshift(`<section class="group"><h2 class="group-title">Тесты</h2><div class="strip">${tests.map(stripCard).join('')}</div></section>`);
+    }
+    if (vipTer.length) blocks.push(`<section class="group"><h2 class="group-title">VIP программа с психиатром</h2><div class="strip">${vipTer.map(stripCard).join('')}</div></section>`);
+    if (vipPsih.length) blocks.push(`<section class="group"><h2 class="group-title">VIP программа с психологом</h2><div class="strip">${vipPsih.map(stripCard).join('')}</div></section>`);
+    group.innerHTML = blocks.join('');
     document.getElementById('result-count').textContent = countLabel(items.length);
   }
   function catalog() {
@@ -507,9 +759,13 @@
   let currentTestId = '';
   function testResultFor(testId, answers) {
     const vals = testAnswersOrder(testId).map(i => answers[i]);
-    if (vals.some(v => v === undefined || v === null)) return null;
+    if (vals.some(v => v === undefined || v === null)) {
+      if (!TESTS[testId].allowPartial) return null;
+      if (!vals.some(v => v !== undefined && v !== null)) return null;
+    }
     if (testId === 'gad7') return gad7Result(vals.reduce((a, b) => a + b, 0));
-    return asrs6Result(vals);
+    if (testId === 'asrs6') return asrs6Result(vals);
+    return reflectResult(testId, vals);
   }
   function testAnswersOrder(testId) {
     return TESTS[testId].questions.map((_, i) => i);
@@ -517,8 +773,11 @@
   function testPage(testId) {
     const t = TESTS[testId];
     if (!t) { navigate('#/', true); return; }
+    const optVal = el => el.dataset.v === 'null' ? null : Number(el.dataset.v);
+    const filledCount = () => testAnswersOrder(testId).filter(i => testAnswers[i] !== undefined && testAnswers[i] !== null).length;
     const answered = testAnswersOrder(testId).filter(i => testAnswers[i] !== undefined && testAnswers[i] !== null);
     const result = testResultFor(testId, testAnswers);
+    const minFilled = t.allowPartial ? 1 : t.questions.length;
     if (!result) {
       app.innerHTML = `<section class="subpage test-page">
         <p class="eyebrow">тест</p>
@@ -532,7 +791,7 @@
           </fieldset>`).join('')}
           <div class="test-actions">
             <span class="result-count" id="test-count">${answered.length} из ${t.questions.length}</span>
-            <button class="pay-action cta" type="submit" ${answered.length < t.questions.length ? 'disabled' : ''}>Показать результат</button>
+            <button class="pay-action cta" type="submit" ${answered.length < minFilled ? 'disabled' : ''}>Показать результат</button>
           </div>
         </form>
         <p class="test-note">Тест не ставит диагноз. Если прямо сейчас есть угроза жизни — звоните <a href="tel:112">112</a>.</p>
@@ -541,14 +800,14 @@
       form.addEventListener('click', (e) => {
         const btn = e.target.closest('.test-opt');
         if (!btn) return;
-        const qi = Number(btn.dataset.q), v = Number(btn.dataset.v);
+        const qi = Number(btn.dataset.q), v = optVal(btn);
         testAnswers[qi] = testAnswers[qi] === v ? null : v;
-        form.querySelectorAll(`.test-opt[data-q="${qi}"]`).forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.v) === testAnswers[qi])));
+        form.querySelectorAll(`.test-opt[data-q="${qi}"]`).forEach(b => b.setAttribute('aria-pressed', String(optVal(b) === testAnswers[qi])));
         const n = testAnswersOrder(testId).filter(i => testAnswers[i] !== undefined && testAnswers[i] !== null).length;
         const cnt = document.getElementById('test-count');
         if (cnt) cnt.textContent = `${n} из ${TESTS[testId].questions.length}`;
         const submit = form.querySelector('button[type="submit"]');
-        if (submit) submit.disabled = n < TESTS[testId].questions.length;
+        if (submit) submit.disabled = n < minFilled;
         haptic();
       });
       form.addEventListener('submit', (e) => {
@@ -560,6 +819,7 @@
     }
     const act = (a) => {
       if (!a || !a.to) return '';
+      if (a.to.startsWith('tel:')) return `<a class="${a === result.primary ? 'pay-action cta' : 'test-alt'}" href="${esc(a.to)}">${esc(a.label)}</a>`;
       const c = PRODUCTS.find(p => p.id === a.to);
       if (!c) return '';
       return `<a class="${a === result.primary ? 'pay-action cta' : 'test-alt'}" href="${routeTo(c)}">${esc(a.label)}</a>`;
