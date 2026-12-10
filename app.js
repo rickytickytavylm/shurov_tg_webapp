@@ -12,7 +12,8 @@
       audience: "Если вы пока не знаете, какой специалист или формат подойдёт вам или близкому, начать можно с разговора с куратором.",
       bullets: ["короткий разговор о вашей ситуации", "подбор направления для обращения", "ответы на вопросы о формате"],
       note: "Куратор клиники связывается по телефону после заявки и обсуждает с вами подходящие варианты помощи.",
-      url: "https://bkshurov.ru/?utm_source=ai_bot",
+      start: "webapp_curator",
+      leadText: "Куратор Кира в Telegram-боте уточнит вашу ситуацию и подскажет, с чего лучше начать. Это бесплатно и без обязательств.",
     },
     {
       id: "test_trevoga", chip: "free", aud: "me", kind: "Тест", test: "gad7",
@@ -190,7 +191,8 @@
       audience: "Если вам важно мнение именно этого психиатра-нарколога, на встрече можно обсудить своё состояние, употребление или ситуацию близкого человека.",
       bullets: ["ваша история и предыдущие обращения", "что уже пробовали и с каким результатом", "вопросы о лечении или реабилитации"],
       note: "Личная онлайн-консультация с доктором Шуровым, к ней можно подключиться из любого региона.",
-      url: "https://tvoi-shag.online/konsult_shurov?utm_source=ai_bot",
+      start: "webapp_shurov",
+      leadText: "Запись на личную консультацию с доктором Шуровым принимает куратор Кира в Telegram-боте: она уточнит запрос, подберёт время и расскажет об условиях.",
     },
     {
       id: "vip_terapia_8", widget: "1693295", wid: "99f366a4c9d4cc7ebddb6ee226ff577c62d551c7", chip: "vip", aud: "me", kind: "VIP · 8 встреч",
@@ -1013,7 +1015,11 @@
     leadSheet.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeLead));
     if (leadCta) leadCta.addEventListener('click', (e) => {
       const tg = window.Telegram && window.Telegram.WebApp;
-      if (tg && tg.openTelegramLink) { e.preventDefault(); tg.openTelegramLink(leadCta.href); }
+      if (tg && tg.openTelegramLink) {
+        e.preventDefault();
+        tg.openTelegramLink(leadCta.href);
+        setTimeout(() => { try { tg.close(); } catch { /* Desktop may keep the app open. */ } }, 300);
+      }
     });
   }
   function detail(c) {
