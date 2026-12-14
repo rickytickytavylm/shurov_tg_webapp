@@ -550,7 +550,7 @@
   };
   const TEAM = {
     video_zavisimyh: ["shurov"],
-    video_sozavisimyh: ["degtyareva", "shurov"],
+    video_sozavisimyh: ["shurov"],
     video_trevoga: ["nizova"],
     video_sdvg: ["nizova"],
     kurs_zavisimyh: ["shurov", "nizova", "degtyareva"],
