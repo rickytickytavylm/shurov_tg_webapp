@@ -560,7 +560,6 @@
     konsult_shurov: ["shurov"],
     vip_terapia_8: ["nizova"], vip_terapia_4: ["nizova"],
     vip_psiholog_8: ["pikuleva", "golovanova", "blinova"], vip_psiholog_4: ["pikuleva", "golovanova", "blinova"],
-    free_consult: ["shurov"],
   };
 
   const AUD_CHIPS = [
