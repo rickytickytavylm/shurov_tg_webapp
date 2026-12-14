@@ -1075,7 +1075,7 @@
     else navigate('#/', true);
   }
   function syncChrome() {
-    const shade = '#DCE7D4';
+    const shade = '#FFFFFF';
     document.documentElement.dataset.appearance = 'light';
     if (!tg) return;
     if (!tg.isVersionAtLeast || tg.isVersionAtLeast('6.1')) {
