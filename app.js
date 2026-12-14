@@ -91,7 +91,7 @@
       forWhom: "откуда берётся тяга",
       audience: "Курс для тех, кто пытается сократить употребление и хочет понять, в какие моменты тяга становится особенно сильной.",
       bullets: ["ситуации, в которых появляется тяга", "иллюзия контроля над употреблением", "способы пережить напряжение без употребления", "ранние признаки возможного срыва"],
-      note: "Лекции Василия Шурова доступны месяц, в курс также входят задания и чат с психологами.",
+      note: "Лекции Василия Шурова и задания для самостоятельной работы доступны три месяца. Чата с психологами и проверки заданий нет.",
       url: "https://shurovprogram.ru/?utm_source=ai_bot",
     },
     {
@@ -542,7 +542,7 @@
   }
   const SPECIALISTS = {
     shurov: { name: "Василий Шуров", role: "психиатр-нарколог · психотерапевт", note: "основатель школы, ведёт курс «Новый старт»" },
-    nizova: { name: "Татьяна Низова", role: "врач-психиатр · психотерапевт · нарколог", note: "автор и ведущая курса по СДВГ" },
+    nizova: { name: "Татьяна Низова", role: "врач-психиатр · психотерапевт · нарколог", note: "автор и ведущая курсов по тревоге и СДВГ" },
     degtyareva: { name: "Ирина Дегтярева", role: "психолог · супервизор", note: "зависимое поведение, созависимость, травма" },
     pikuleva: { name: "Екатерина Пикулева", role: "практикующий психолог", note: "опора на себя, отношения, границы" },
     golovanova: { name: "Екатерина Голованова", role: "практикующий психолог", note: "убеждения и сценарии в отношениях" },
@@ -551,16 +551,16 @@
   const TEAM = {
     video_zavisimyh: ["shurov"],
     video_sozavisimyh: ["degtyareva", "shurov"],
-    video_trevoga: ["shurov"],
+    video_trevoga: ["nizova"],
     video_sdvg: ["nizova"],
     kurs_zavisimyh: ["shurov", "nizova", "degtyareva"],
     konsult_psiholog: ["pikuleva", "golovanova", "blinova"],
     konsult_psiholog_family: ["pikuleva", "golovanova", "blinova", "degtyareva"],
     konsult_psihiatr: ["shurov", "nizova"],
     konsult_shurov: ["shurov"],
-    vip_terapia_8: ["shurov", "nizova"], vip_terapia_4: ["shurov", "nizova"],
+    vip_terapia_8: ["nizova"], vip_terapia_4: ["nizova"],
     vip_psiholog_8: ["pikuleva", "golovanova", "blinova"], vip_psiholog_4: ["pikuleva", "golovanova", "blinova"],
-    detox_moscow: ["shurov", "nizova"], hospital_moscow: ["shurov", "nizova"],
+    detox_moscow: ["shurov", "nizova"],
     free_consult: ["shurov"],
   };
 
